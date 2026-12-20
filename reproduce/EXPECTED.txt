@@ -1,0 +1,39 @@
+[Article: integer reductions]
+OK  seven-state integer and half-integer examples, exactly two coefficients differ
+OK  all 8 cases, product elimination, scaling, pairing and d(V)/dt
+OK  signed construction: 6 examples, 9 coefficient files, dimensions 10/32/55
+OK  8 additional signed cases, forcing, two height changes, brackets and scaling
+states=7, controls=6, K=300, terms=33
+states=7, controls=6, K=300, terms=33
+base  states=10  inputs=13  degree=4  K=200  terms=74
+affine  states=32  inputs=22  degree=2  K=200  terms=117
+scalar  states=55  inputs=1  degree=2  K=200  terms=172
+integer  states=55  inputs=1  degree=2  K=200  terms=172
+[Article: finite certificates]
+OK  26 certificate tests, derivative bounds, faces, clock and outward rounding
+cubic.json  j=1  unit.json
+ACCEPT all ordered pairs in [-1,1]^1 admit exact steering
+escape.json  j=1  overlap.json
+ACCEPT all ordered pairs in [-1,1]^1 admit exact steering
+integrator.json  j=2  timed.json  --prescribed
+ACCEPT all ordered pairs in [-2,2]^1 admit exact steering at every time in [1/2,2]
+cubic.json  j=2  unit.json
+REJECT interiors do not cover the requested box
+[Legacy nonnegative construction: separate regression suite]
+OK  rotation pairing, input cost, four interval centres and gain identity
+OK  bounded.json      K=400   states=[10, 40, 71], all three JSON stages
+OK  empty.json        K=300   states=[10, 40, 71], all three JSON stages
+OK  unbounded.json    K=200   states=[10, 40, 71], all three JSON stages
+OK  16 additional exact regression cases
+OK  d=59, l=60 synthetic sparse instance, all identities, 1386 states, one additive input
+OK  seven malformed inputs rejected
+OK  6 H10 cases, integer drift, prescribed boxes and both example files
+states=71, scalar input, integral quadratic drift, terms=235
+states=71, scalar input, integral quadratic drift, terms=235
+PASS Python
+[Lean: standard library, partial algebra only]
+Lean 4.33.0
+OK  Algebra.lean (35 theorem declarations)
+OK  Classification.lean (8 theorem declarations)
+OK  #print axioms for 43 theorems: Classical.choice, Quot.sound, propext
+PASS Lean

@@ -1,0 +1,212 @@
+\section{A direct reduction from Hilbert's tenth problem}\label{sec:direct}
+
+Given a polynomial with integer coefficients, the existence of an
+integer zero is undecidable \cite[pp.~1--3]{Mat},
+\cite[Corollary~6.5]{PD}. We first replace
+the equation $P=0$ by a system
+\begin{equation}\label{integer}
+ P_j(k)=0\quad (1\le j\le \ell),\qquad
+ k\in\Z^d,\quad P_j\in\Z[k_1,\ldots,k_d],\quad \deg P_j\le2 .
+\end{equation}
+Whenever a monomial has degree greater than two, replace two of
+its factors $u,v$ by a new variable $w$ and add $w-uv=0$.
+Each replacement lowers the degree of that monomial by one.
+Every original solution extends uniquely by the successive product
+equations, and every solution of \eqref{integer} projects back.
+We allow a dummy variable so that $d\ge1$, and keep the final
+equation even when it vanishes identically, so $\ell\ge1$.
+
+\subsection{An integer test at arbitrary distances from the origin}
+We use one angle for each unknown and an extra angle to fix the
+scale. Testing proximity to integers by a sine penalty goes back
+to Richardson \cite[\S1]{Ric}. Poonen \cite[Theorem~9.2 and Remark~9.3]{PS}
+discusses this argument and Laczkovich's variant without $\pi$ as
+a coefficient. Homogenization at a nonzero period occurs
+in the matrix-exponential reduction of \cite[\S5.2]{OPSW}.
+For related quantitative sign tests with a weight growing at
+infinity, see Yamamoto \cite[Lemma~2.1]{Yam} and
+\cite[Lemma~7]{HC}.
+
+Let $\tau=2\pi$, $D=d+1$, and $x=(x_0,\ldots,x_d)\in\R^D$.
+Write
+\[
+ Q_j(x)=x_0^2P_j(x_1/x_0,\ldots,x_d/x_0)=x^\top A_jx .
+\]
+We use the expanded homogeneous polynomial also at $x_0=0$.
+Put each mixed coefficient above the diagonal, so that $A_j$ is
+an integer matrix. Define
+\begin{equation}\label{scale}
+ L=\max\Bigl(1,\max_j\sum_{p,q}|(A_j)_{pq}|\Bigr),
+ \quad K=100L .
+\end{equation}
+At a given $x$ write $R=R(x)=\sqrt{1+\norm x^2}$ and
+$M=M(x)=K^2R^2$. The weight $M$ is an integer polynomial.
+With $e=(1,0)^\top$, let $E=(e,\ldots,e)$ and let
+$U(x)$ have planar components
+$U_i(x)=(\cos x_i,\sin x_i)^\top$, $0\le i\le d$.
+Write $\chi(x)=\norm{U(x)-E}$.
+
+Since a quadratic polynomial can have a gradient of order $R$,
+we will need angular errors of order $1/R$.
+\begin{lemma}\label{lem:round}
+Suppose that
+\begin{equation}\label{round}
+ 5<x_0<8,\qquad |Q_j(x)|\le3/4\quad(1\le j\le\ell),
+ \qquad \chi(x)\le 2/(KR).
+\end{equation}
+Then there is a solution $k$ of \eqref{integer} such that
+$\norm{x-\tau(1,k)}_\infty\le4/(KR)$.
+\end{lemma}
+\begin{proof}
+Round each $x_i$ to a nearest multiple $\hat x_i$ of $\tau$.
+For $\delta_i=|x_i-\hat x_i|\le\pi$, concavity of the sine on
+$[0,\pi/2]$ gives
+\[
+ 2\delta_i/\pi\le 2\sin(\delta_i/2)=\norm{U_i(x)-e}\le\chi(x).
+\]
+Hence $\norm{x-\hat x}_\infty\le4/(KR)<1$ and
+$\hat x_0=\tau$. Write $\hat x=\tau(1,k)$.
+Replacing the two factors in each product in turn, we obtain
+\[
+ |Q_j(\hat x)-Q_j(x)|
+ \le L\frac{4}{KR}\left(2R+\frac{4}{KR}\right)
+ \le\frac{12L}{K}<\frac14 .
+\]
+Thus $|\tau^2P_j(k)|=|Q_j(\hat x)|<1$.
+Since $P_j(k)$ is an integer, it vanishes.
+\end{proof}
+
+\subsection{A polynomial system and a decreasing function}
+We want the negative of the squared angular error $\chi(x)^2$
+to appear in the derivative of a state function, although $\chi^2$
+is not polynomial. For each $U_i(x)$ we introduce a planar state
+rotating at the same angular velocity. A separate input in each plane will allow us to prescribe
+the final planar states. The negative term quadratic in that
+input will bound its effect on the derivative.
+
+\begin{construction}\label{con:direct}
+Use states $(x,z,h)\in\R^D\times(\R^2)^D\times\R$ and controls
+$(u,v)\in\R^D\times(\R^2)^D$. Let
+$J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$
+and $W(t)=(t-6)(7-t)$. Set
+\begin{equation}\label{direct}
+\begin{aligned}
+ \dot x&=u,\\
+ \dot z_i&=u_iJz_i+Me+v_i\qquad (0\le i\le d),\\
+ \dot h&=W(x_0)-\sum_{j=1}^{\ell}Q_j(x)^2-DM
+                -\ip{v}{E}-4\norm x^2\norm v^2 .
+\end{aligned}
+\end{equation}
+\end{construction}
+
+The system has $3D+1$ states and $3D$ inputs. All coefficients
+are integers and the total degree is four. Given an essentially
+bounded measurable control on a finite interval, we first integrate
+$x$, then solve linear equations for $z$ and integrate $\dot h$.
+The coefficients and forcing terms are bounded on the interval.
+This gives existence and uniqueness throughout it in both time
+directions.
+
+We use the function
+\begin{equation}\label{height}
+ V(x,z,h)=h+\ip{z}{U(x)}.
+\end{equation}
+The planar states $z_i$ may start anywhere. Since
+$\dot U_i=u_iJU_i$ and $J^\top=-J$, the rotation terms cancel
+in the derivative of the pairing. Almost everywhere,
+\[
+ \frac{d}{dt}\ip{z}{U(x)}=\ip{ME+v}{U(x)} .
+\]
+Both $\norm{U(x)}^2$ and $\norm E^2$ equal $D$, so
+$\ip{E}{U(x)}-D=-\chi(x)^2/2$. Hence
+\begin{align}
+ \dot V&=W(x_0)-\sum_j Q_j(x)^2-\tfrac12 M\chi(x)^2+C(x,v),
+      \label{rate}\\
+ C(x,v)&=\ip{v}{U(x)-E}-4\norm x^2\norm v^2 .\label{cost}
+\end{align}
+The right side of \eqref{rate} is independent of $z,h$.
+At $x=0$ we have $C(0,v)=0$ for every $v$. Elsewhere the input
+cannot offset an arbitrarily large penalty. Indeed,
+$\chi(x)\le\norm x$ by the chord bound, and with
+$r=\norm x\norm v$ we get
+\begin{equation}\label{costbound}
+ C(x,v)\le r-4r^2=\tfrac1{16}-4(r-\tfrac18)^2\le\tfrac1{16}.
+\end{equation}
+
+We can now use \eqref{rate} both to obstruct a transfer and to
+choose the durations for steering.
+\begin{proof}[Proof of Theorem~\ref{thm:direct}]
+\emph{No integer zero.}
+If the expression in \eqref{rate} exceeds $-1/4$, then
+$W(x_0)>-5/16$ by \eqref{costbound}, so $5<x_0<8$ since
+$W(t)=1/4-(t-13/2)^2$.
+Also $W\le1/4$, whence
+\[
+ \sum_j Q_j(x)^2+\tfrac12 M\chi(x)^2<9/16 .
+\]
+Thus $|Q_j|<3/4$ and $M\chi^2<9/8<4$, which gives \eqref{round}. Lemma~\ref{lem:round} gives an
+integer solution, a contradiction. Thus every admissible trajectory,
+even for essentially bounded measurable controls, satisfies
+\begin{equation}\label{descent}
+ V(t)\le V(0)-t/4
+\end{equation}
+by absolute continuity. From the origin the reachable closure lies
+in $\{V\le0\}$, which excludes $(0,0,1)$.
+
+\emph{An integer zero.}
+Let $k$ solve \eqref{integer} and put $x_*=\tau(1,k)$. We have
+$U(x_*)=E$, $Q_j(x_*)=0$ and $W(\tau)>0$ since $6<\tau<7$.
+For prescribed initial and final states use the following five
+segments. On each moving segment $x$ traverses the line between
+the indicated endpoints at constant velocity. Only the fourth
+segment uses a possibly nonzero $v$.
+\[
+\begin{array}{c|ccccc}
+ \text{segment} &1&2&3&4&5\\ \hline
+ x & x_{\rm in}\to x_* & x_* & x_*\to0 &0&0\to x_{\rm out}\\
+ \text{duration}&1&T&1&s&1
+\end{array}
+\]
+On the two stationary segments the rates in \eqref{rate} are
+$W(\tau)$ and $W(0)=-42$. Let $I$ be the sum of the changes in $V$
+on the three moving segments. By \eqref{rate}, $I$ depends only
+on their $x$ paths. With
+$\Delta=V_{\rm out}-V_{\rm in}-I$ we can take
+\begin{equation}\label{times}
+ T=\frac{1+\Delta^2+\Delta}{W(\tau)},\qquad
+ s=\frac{1+\Delta^2}{42}.
+\end{equation}
+Both times are positive and $T W(\tau)-42s=\Delta$.
+
+The last segment has already been fixed. Solving its linear
+$z$ equation backward gives the required value $z_4$ at the end
+of the fourth segment. If $z_3$ is the value after the third, we
+take the constant $v=(z_4-z_3)/s-M(0)E$ on the fourth.
+This gives $z_4$ without changing the chosen rate of $V$.
+We have prescribed the final $x,z,V$, hence also
+$h=V-\ip{z}{U(x)}$.
+
+\emph{Recognition.}
+All coefficients in \eqref{direct} are computed from $P$ by
+integer operations. The number $\tau$ enters the choice of a
+control, never the input code. Run a putative recognizer for
+$\NC$ on \eqref{direct} in parallel
+with an enumeration of integer tuples testing $P=0$. Exactly one
+search succeeds. This would decide Hilbert's tenth problem.
+\end{proof}
+
+A pair of low-dimensional examples illustrates the distinction between
+real and integer solutions.
+\begin{example}\label{ex:seven}
+For $P(t)=t-2$ and $\widetilde P(t)=2t-1$, Construction~\ref{con:direct}
+gives seven states, six controls and $K=300$ in both cases.
+Only the last equation differs. Subtracting its second version
+from its first gives
+\[
+ (2x_0x_1-x_0^2)^2-(x_0x_1-2x_0^2)^2
+       =3x_0^2(x_1^2-x_0^2).
+\]
+The first system admits all transfers through $x_*=\tau(1,2)$.
+The only root of the second polynomial is $1/2$. Thus
+\eqref{descent} holds for every trajectory of the second system.
+\end{example}

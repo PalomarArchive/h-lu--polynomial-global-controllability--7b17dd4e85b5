@@ -1,0 +1,303 @@
+\documentclass[11pt]{amsart}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage{color}
+\definecolor{navy}{rgb}{0.02,0.21,0.43}
+\usepackage[colorlinks,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{
+  pdftitle={Global controllability of polynomial systems in the arithmetical hierarchy},
+  pdfauthor={Haibo Lu},
+  pdfsubject={Exact steering, Diophantine equations and the arithmetical hierarchy},
+  pdfkeywords={polynomial control systems, computability, global controllability}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\GC}{\mathsf{GC}}
+\newcommand{\NC}{\mathsf{NGC}}
+\newcommand{\TOT}{\mathsf{Tot}}
+\newcommand{\PiTwo}{\Pi^0_2}
+\newcommand{\SiTwo}{\Sigma^0_2}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Reach}{\mathcal R}
+\newcommand{\rank}{\operatorname{rank}}
+\numberwithin{equation}{section}
+
+\title[Global controllability of polynomial systems]{Global controllability of polynomial systems in the arithmetical hierarchy}
+\author[Haibo Lu]{Haibo Lu\\\normalfont\small Shanghai Institute of Technology}
+\date{December 20, 2026}
+
+\begin{document}
+\begin{abstract}
+We prove that global controllability of polynomial systems on
+$\R^n$ with rational coefficients is $\PiTwo$-complete and its
+failure is $\SiTwo$-complete in the arithmetical hierarchy.
+Controls have finitely many constant pieces and no common amplitude
+bound. The upper bound uses finite certificates for exact steering
+on compact boxes. For the lower bound we encode whether a specified
+coordinate is unbounded among integer solutions of quadratic equations.
+The same classifications hold for steering in every prescribed
+positive time. Both results hold in a fixed dimension with integer
+coefficients, drift of degree at most two and one additive input
+of fixed direction.
+\end{abstract}
+\maketitle
+
+\section{From undecidability to an exact classification}\label{sec:intro}
+
+Can every initial state be steered exactly to every target in
+finite time? Liu and Shevchenko \cite[Theorem~6.2 and Corollary~6.3]{LS}
+proved that this problem is undecidable for polynomial systems with
+rational coefficients. They also proved that no algorithm halts
+exactly on the controllable systems. Theorem~1
+of a public draft on homogeneous drift \cite{HC} would rule out
+such a test for the uncontrollable systems as well. We prove this
+consequence independently by a five-segment construction in
+Section~\ref{sec:direct}.
+
+Undecidability alone allows one-sided recognition. For example,
+one can recognize halting on a given input by running the program.
+Our main result, Theorem~\ref{thm:class}, answers the question
+of exact complexity in \cite[\S7]{LS}. Global controllability and
+termination of a program on \emph{every} natural number input
+are equivalent under computable many-one reductions.
+
+For $\dot\xi=f(\xi,u)$ we construct a decidable test $S(f,j,a)$.
+Here $j\ge1$ is an integer and $a\in\N$ codes a proposed certificate
+for all transfers between points of $[-j,j]^n$. We prove
+\[
+\begin{aligned}
+ \text{global controllability} &\iff \forall j\ \exists a\quad S(f,j,a)
+     &&\quad (\PiTwo),\\
+ \text{failure of controllability} &\iff \exists j\ \forall a\quad \neg S(f,j,a)
+     &&\quad (\SiTwo).
+\end{aligned}
+\]
+These bounds are sharp. Every problem expressible in the first
+form with a decidable test reduces to global controllability.
+By complementation, every such problem of the second form reduces
+to its failure.
+
+\subsection{The classification}
+We use the model of \cite[\S2.1]{LS}. The input is a finite description
+of
+\begin{equation}\label{sys}
+ \dot\xi=f(\xi,u),\qquad \xi\in\R^n,\quad u\in\R^m,\quad
+ f\in\Q[\xi,u]^n .
+\end{equation}
+The code specifies positive dimensions $n,m$, nonnegative
+exponents and rational coefficients. Validity of a code is decidable. A control on a
+finite interval $[0,T]$ is piecewise constant with finitely many pieces.
+Both the amplitudes and the positive durations of the pieces are real.
+There is no common amplitude bound. A trajectory must be absolutely
+continuous on the whole interval and satisfy \eqref{sys} almost
+everywhere. The empty control at $T=0$ leaves the state unchanged.
+
+We write $\Reach_T(p)$ for the set of endpoints at time $T$ from
+$p$ and $\Reach(p)=\bigcup_{T\ge0}\Reach_T(p)$ for its reachable
+set. The arrival time may depend on the pair of states, or it
+may be given in advance.
+\begin{definition}\label{def:GC}
+A system is \emph{globally controllable} if
+\[
+ \forall p,q\in\R^n\quad\exists T\ge0\qquad q\in\Reach_T(p).
+\]
+We denote the set of such codes by $\GC$ and its complement among
+valid codes by $\NC$. Steering in \emph{every prescribed positive
+time} means
+\[
+ \forall p,q\in\R^n\quad\forall T>0\qquad q\in\Reach_T(p).
+\]
+\end{definition}
+
+The radius and the certificate code in the test $S(f,j,a)$
+illustrate the two quantifiers in the following definition.
+\begin{definition}\label{def:hierarchy}
+A set $A\subseteq\N$ is $\PiTwo$ if there is a decidable predicate
+$R$ such that
+\[
+ e\in A\quad\Longleftrightarrow\quad
+ \forall i\in\N\ \exists a\in\N\qquad R(e,i,a).
+\]
+The complements of these sets form $\SiTwo$. A computable many-one
+reduction from $A$ to $B$ is a total computable map $r$ with
+$e\in A$ if and only if $r(e)\in B$. A set is \emph{complete}
+for a class if it belongs to the class and every set in the class
+admits such a reduction to it.
+\end{definition}
+
+We identify finite system codes with natural numbers. Our
+classification is the same for both choices of arrival time
+in Definition~\ref{def:GC}, even with just one scalar input.
+\begin{theorem}\label{thm:class}
+The set $\GC$ is $\PiTwo$-complete and $\NC$ is $\SiTwo$-complete.
+The same classifications hold for steering in every prescribed
+positive time and its failure. For some fixed $n_*$ they all hold
+already for
+\begin{equation}\label{one}
+ \dot\xi=g(\xi)+e_{n_*}u,\qquad
+ g\in\Z[\xi]^{n_*},\quad \deg g\le2,\quad u\in\R ,
+\end{equation}
+where $e_{n_*}$ is the last coordinate vector. The drift in
+\eqref{one} may have linear and constant terms.
+\end{theorem}
+
+The classifications hold for every control class between finite
+piecewise constant controls and locally essentially bounded
+measurable controls. We may also restrict the amplitudes of the
+constant pieces to rational vectors while retaining arbitrary
+positive real durations.
+
+\subsection{Earlier results and the role of homogeneity}
+An algorithm \emph{recognizes} a set if it halts precisely on
+the members of the set. Such sets are called recursively enumerable.
+In 1988 Sontag \cite[\S\S2--3]{So88} conjectured that global
+controllability was undecidable but the controllable systems
+were recursively enumerable. His setting also allowed nonsingular
+algebraic state spaces.
+
+Liu and Shevchenko \cite[Theorems~4.1, 5.1 and 6.2]{LS} associate
+to a rational homogeneous polynomial vector field a polynomial system
+that is globally controllable exactly when the origin of the field
+fails to be globally asymptotically stable. For every sufficiently
+large fixed dimension and every fixed odd degree at least three,
+stability in this homogeneous class is complete for the recursively
+enumerable sets \cite[Theorem~1.1]{SLL}. Thus the complement of
+every recursively enumerable set reduces to $\GC$. Liu and
+Shevchenko \cite[\S7]{LS} asked whether stability itself also
+reduces to $\GC$.
+
+A public draft dated 13 December 2026
+\cite[Theorem~1 and \S\S5--7]{HC} proposes a proof that global
+controllability is complete for the recursively enumerable sets
+when the drift is homogeneous of degree at least two and the input
+matrix is constant. The statement includes a family of integer
+homogeneous quadratic drifts with fixed dimensions and a fixed
+input matrix. Any recognizer for $\NC$ would work on that family.
+Running it in parallel with the proposed recognizer for
+controllability would decide the problem there, contradicting
+the claimed completeness.
+
+For such a homogeneous drift and constant input matrix, one can
+scale transfers in the unit box to any larger box. Hence a single
+search $\exists a\, S(f,1,a)$ suffices for ordinary global
+controllability (Section~\ref{sec:upper}). Our proof of
+$\PiTwo$-hardness for \eqref{one} uses terms of degree less than
+two in the drift.
+
+Yamamoto \cite[Theorem~A]{Yam} gives an undecidability argument
+for homogeneous bilinear systems on $\R^n\setminus\{0\}$, excluding
+their common equilibrium. Sun \cite[\S5]{Sun} proves undecidability
+of minimizing the order of an endpoint variation for polynomial
+integrators over finite words with smoothly varying durations and
+amplitudes. Here we require exact transfers on all of $\R^n$,
+including the origin.
+
+\subsection{Finite certificates and five-segment steering}
+In a globally controllable system, any two states can be joined
+by a finite sequence of constant controls for which the endpoint
+map has full rank in the durations and amplitudes. Varying these
+parameters gives a rational certificate for a neighborhood of the
+pair. Finitely many such neighborhoods cover each compact box of
+pairs. The test in Section~\ref{sec:upper} also checks existence
+of the trajectories, since solutions can escape in finite time.
+
+Given a system, we write a program that on input $i\in\N$
+searches for a certificate at radius $j=i+1$ and halts at the
+first success. It halts on every input exactly when the system is
+globally controllable.
+
+For the reverse reduction, we start with a single Diophantine
+equation. Sontag \cite[\S4]{So} observed that one can encode such
+an equation by asking whether a prescribed output value is ever
+attained. For global controllability we must also prescribe the final
+values of all auxiliary states. The following construction allows
+us to do this whenever the equation has an integer solution.
+\begin{theorem}\label{thm:direct}
+No algorithm recognizes $\NC$. More precisely, from each integer
+polynomial $P$ one can compute a system of total degree at most four
+with integer coefficients and the following properties.
+\begin{itemize}
+\item If $P$ has no integer zero, the closure of the reachable set
+from the origin misses the last coordinate unit vector, even with
+essentially bounded measurable controls.
+\item If $P$ has an integer zero, every ordered pair of states can be
+joined by at most five constant control segments.
+\end{itemize}
+In either case, all essentially bounded measurable controls on finite
+intervals admit solutions throughout those intervals from arbitrary
+initial or terminal states.
+\end{theorem}
+
+Since every recursively enumerable set reduces to integer solvability
+\cite[Theorem~6.4]{PD}, Theorem~\ref{thm:direct} gives the reduction
+from stability to $\GC$ asked for in \cite[\S7]{LS}.
+
+In this construction each angle $x_i\in\R$ has an associated
+planar state $z_i$. We add the pairings of these states with
+rotating unit vectors to a scalar state $h$, obtaining the height
+\[
+ V=h+\sum_i\ip{z_i}{(\cos x_i,\sin x_i)}.
+\]
+The equation for $z_i$ includes a rotation at angular velocity
+$\dot x_i$. Its contribution to $\dot V$ cancels the term from
+differentiating $(\cos x_i,\sin x_i)$. In the absence of an integer
+zero we obtain $\dot V\le-1/4$ almost everywhere along every
+trajectory.
+
+Given an integer zero, we steer the angle vector $x$ along three
+line segments with two stops. At the first stop, which encodes the
+zero, $V$ increases at a fixed positive rate. At the second, where
+$x=0$, $V$ decreases at a fixed rate and we can independently reset
+the planar states. One zero suffices because we can wait as long
+as needed.
+
+To obtain the universal quantifier in Theorem~\ref{thm:class},
+we add linear damping. Waiting at a fixed zero now gives only
+a bounded gain in height. We choose the forcing at an integer
+zero $k$ to grow quadratically with $k_1$. The new system is
+globally controllable exactly when $|k_1|$ is unbounded among
+the integer zeros. Given a program, we choose equations whose
+integer solutions have as first coordinates precisely the integers
+$N\ge0$ for which the program halts on inputs $0,\ldots,N$.
+This set is unbounded exactly when the program halts on every input.
+
+In the controllable case of this quartic reduction, five segments
+suffice even with a prescribed positive arrival time. The passage
+to \eqref{one} preserves prescribed-time steering, with no assertion
+on the number of segments.
+
+\noindent\textbf{Organization.}
+Section~\ref{sec:direct} proves Theorem~\ref{thm:direct}.
+Section~\ref{sec:hard} uses its rounding estimate for the lower
+bounds in Theorem~\ref{thm:class}. Section~\ref{sec:upper} proves
+the upper bounds by finite covers. Section~\ref{sec:control}
+treats the changes of control class. Appendix~\ref{app:one}
+reduces the systems of Section~\ref{sec:hard} to \eqref{one}.
+
+\noindent\textbf{Conventions and notation.}
+We take $\N=\{0,1,\ldots\}$. Unless specified otherwise, norms and
+inner products are Euclidean, also on products of planes. Total
+degree counts state and control variables together. A control
+\emph{word} is a finite list of constant controls and their positive
+durations, used in order.
+
+\input{direct}
+\input{classification}
+\input{certificates}
+\input{controls}
+\appendix
+\input{one-input}
+\input{endmatter}
+\end{document}
