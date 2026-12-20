@@ -25,7 +25,7 @@ On Linux x86-64 with TeX Live 2025/Debian, pdfTeX 1.40.28, LaTeX2e 2025-11-01 an
 
 ```text
 Built build/global-controllability.pdf in 3 passes.
-SHA-256  b2c9f4891f267b538d0cf65ba5810a31dec57a29be96ee4f9912a7b16afc0a01
+SHA-256  44b09ef340b33e84a88ab2ca6d363f437a82aff52c5e905416982bd6d5186714
 ```
 
 Other TeX versions can change line breaks or the digest. A good compilation on a different installation does not guarantee byte identity. This page count is for `amsart`.

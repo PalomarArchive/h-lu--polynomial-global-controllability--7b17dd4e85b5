@@ -4,9 +4,9 @@ Haibo Lu · Shanghai Institute of Technology · December 20, 2026
 
 [![Lean](https://github.com/h-lu/polynomial-global-controllability/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/polynomial-global-controllability/actions/workflows/lean.yml)
 
-[26-page preprint](output/pdf/global-controllability.pdf) · [LaTeX source](source/global-controllability.tex) · [Reproduction guide](reproduce/README.md)
+**Latest paper on GitHub** · [v1.1.1 (26 pages)](output/pdf/global-controllability.pdf) · [LaTeX source](source/global-controllability.tex) · [Reproduction guide](reproduce/README.md)
 
-[Zenodo v1.1.0 (DOI)](https://doi.org/10.5281/zenodo.25454345) · [GitHub release and downloads](https://github.com/h-lu/polynomial-global-controllability/releases/tag/v1.1.0)
+**Frozen reference for the Lean audit** · [v1.1.0 on Zenodo (DOI 10.5281/zenodo.25454345)](https://doi.org/10.5281/zenodo.25454345) · [GitHub release and downloads](https://github.com/h-lu/polynomial-global-controllability/releases/tag/v1.1.0)
 
 ## What is being decided?
 
@@ -22,7 +22,7 @@ The result already holds in one fixed positive dimension for integer polynomial 
 
 ## Lean proof of Theorem 1.3
 
-[`GC.theorem_1_3`](formalization/Bridge.lean#L14) formally proves **all eight claims** of [Theorem 1.3 on page 2](output/pdf/global-controllability.pdf#page=2) of the 26-page [v1.1.0 preprint](https://doi.org/10.5281/zenodo.25454345). Each cell in the last two columns links to its Lean proof.
+[`GC.theorem_1_3`](formalization/Bridge.lean#L14) formally proves **all eight claims** of [Theorem 1.3 on page 2](output/pdf/global-controllability.pdf#page=2) in both versions. Each cell in the last two columns links to its Lean proof.
 
 | System | Arrival time | Controllability | Failure |
 |---|---|---|---|
@@ -35,11 +35,13 @@ Both columns require a **valid encoding**. Failure means that the stated control
 
 ### Verification
 
-**Local verification.** The [recorded checks](formalization/records/README.md) cover a clean build from source and PDF reproduction, an independent statement of the theorem, the supplement examples, command-line tests, exported proofs and the consistency of the saved records. [Six proof checkers](formalization/records/kernels.txt) each accepted the same export of 413 named theorems and their dependencies.
+**Local verification against v1.1.0.** The [recorded checks](formalization/records/README.md) cover a clean build from source and PDF reproduction, an independent statement of the theorem, the supplement examples, command-line tests, exported proofs and the consistency of the saved records. [Six proof checkers](formalization/records/kernels.txt) each accepted the same export of 413 named theorems and their dependencies.
 
-**GitHub Actions.** The [Lean workflow](.github/workflows/lean.yml) checks the PDF and source hashes, builds `Bridge` with the [pinned Lean toolchain](formalization/lean-toolchain) and Mathlib cache, and verifies the nine locked dependencies. It checks the actual output of [372 axiom queries](formalization/Audit.lean) against the allowed set (`propext`, `Classical.choice`, `Quot.sound`), runs [44 regression tests](formalization/Smoke.lean) and [replays the proofs](formalization/Replay.lean) jointly and from an empty Lean environment. The six-checker export, per-module replay and TeX rebuild are local checks.
+**GitHub Actions.** The [Lean workflow](.github/workflows/lean.yml) runs [verify.py](verify.py) to check the current PDF, LaTeX sources and other files listed in [SHA256SUMS](SHA256SUMS). It checks the [Lean source manifest](formalization/records/sources.sha256) against a separately pinned hash and verifies the listed files.
 
-For a full local rerun, copy `formalization/` from `main` into a fresh unpacking of [v1.1.0](https://github.com/h-lu/polynomial-global-controllability/releases/tag/v1.1.0), then follow the [setup and verification instructions](formalization/README.md#本地复跑). The [full audit](formalization/check.py) requires the original 60-file manifest, which includes the release README. The README on `main` has changed, so CI checks the frozen PDF directly.
+The workflow builds `Bridge` with the [pinned Lean toolchain](formalization/lean-toolchain) and Mathlib cache, and verifies the nine locked dependencies. It checks the actual output of [372 axiom queries](formalization/Audit.lean) against the allowed set (`propext`, `Classical.choice`, `Quot.sound`), runs [44 regression tests](formalization/Smoke.lean) and [replays the proofs](formalization/Replay.lean) jointly and from an empty Lean environment. The six-checker export, per-module replay and TeX rebuild are local checks.
+
+For a full local rerun of the [frozen audit](formalization/check.py), copy `formalization/` from `main` into a fresh unpacking of [v1.1.0](https://github.com/h-lu/polynomial-global-controllability/releases/tag/v1.1.0), then follow the [setup and verification instructions](formalization/README.md#本地复跑). The audit requires the original v1.1.0 PDF and 60-file manifest byte for byte, including the checksums of the original README and LaTeX sources.
 
 ## Proof idea
 
@@ -48,9 +50,9 @@ For a full local rerun, copy `formalization/` from `main` into a fresh unpacking
 
 ## Reproducing the paper and the original supplement
 
-The current 26-page preprint clarifies the two endpoint-map rank conditions, defines the relative tracking error, and specifies where the five-segment bound applies. The main theorem is unchanged. The [23-page preprint](https://doi.org/10.5281/zenodo.25447879) remains available. See the [version and reproduction notes](RELEASE-NOTES.md).
+The only changes to the paper in v1.1.1 are the reproducibility statement and the disclosure on AI use on page 25. The mathematics and bibliography are unchanged. The [23-page preprint](https://doi.org/10.5281/zenodo.25447879) remains available. See the [version and reproduction notes](RELEASE-NOTES.md).
 
-Run these commands in the **original v1.1.0 release directory** with Python 3.10+ and [the listed TeX dependencies](source/README.md).
+Run these commands from the **root of this checkout** with Python 3.10+ and [the listed TeX dependencies](source/README.md).
 
 ```sh
 python3 -B verify.py
@@ -59,4 +61,4 @@ python3 -B verify.py --built
 python3 -B reproduce/run.py --python-only
 ```
 
-The PDF comparison is byte-for-byte with the recorded TeX setup. The [original Lean supplement](reproduce/lean/SCOPE.md) checks selected algebraic facts only. It is separate from the proof of Theorem 1.3. With Lean 4.33.0 installed, `python3 -B reproduce/run.py` runs the full original supplement and produces the [expected transcript](reproduce/EXPECTED.txt).
+With the recorded TeX setup, the rebuilt PDF must match the enclosed PDF for that version byte for byte. The [original Lean supplement](reproduce/lean/SCOPE.md) checks selected algebraic facts only. It is separate from the proof of Theorem 1.3. With Lean 4.33.0 installed, `python3 -B reproduce/run.py` runs the full original supplement and produces the [expected transcript](reproduce/EXPECTED.txt).

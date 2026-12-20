@@ -20,10 +20,9 @@ jobs:
         with:
           persist-credentials: false
 
-      # The frozen 60-file manifest includes the original release README.
-      - name: Verify the v1.1.0 PDF and Lean sources
+      - name: Verify the current paper and pinned Lean sources
         run: |
-          echo 'b2c9f4891f267b538d0cf65ba5810a31dec57a29be96ee4f9912a7b16afc0a01  output/pdf/global-controllability.pdf' | sha256sum --check -
+          python3 -B verify.py
           cd formalization
           echo '13759d65a8e5056822134b4911f3a6edf640eb48c6d10a9dd55b167ffe91b473  records/sources.sha256' | sha256sum --check -
           python3 -B -c 'import check; check.verify_sources()'

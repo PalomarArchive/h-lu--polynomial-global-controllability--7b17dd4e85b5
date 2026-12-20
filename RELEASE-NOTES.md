@@ -2,19 +2,26 @@
 
 Haibo Lu  
 Shanghai Institute of Technology  
-20 December 2026, version 1.1.0
+20 December 2026
 
+## v1.1.1
 
-[Article](output/pdf/global-controllability.pdf) · [LaTeX source](source/global-controllability.tex) · [Build instructions](source/README.md) · [Computational supplement](reproduce/README.md) · [Lean scope](reproduce/lean/SCOPE.md)
+Only two statements on page 25 of the [paper](output/pdf/global-controllability.pdf) have changed. Reproducibility distinguishes the original algebraic checks from the separate Lean 4 proof of all eight claims of Theorem 1.3. The AI disclosure now includes Codex's role in that formalization.
+
+## v1.1.0
+
+The following notes and checksums refer to the [frozen v1.1.0 release](https://doi.org/10.5281/zenodo.25454345) used for the Lean audit.
+
+[Article](https://github.com/h-lu/polynomial-global-controllability/blob/v1.1.0/output/pdf/global-controllability.pdf) · [LaTeX source](https://github.com/h-lu/polynomial-global-controllability/blob/v1.1.0/source/global-controllability.tex) · [Build instructions](https://github.com/h-lu/polynomial-global-controllability/blob/v1.1.0/source/README.md) · [Computational supplement](reproduce/README.md) · [Lean scope](reproduce/lean/SCOPE.md)
 
 Theorem 1.3 classifies global controllability and its failure as respectively \(\Pi^0_2\)-complete and \(\Sigma^0_2\)-complete under computable many-one reductions. This holds both for free arrival time and for exact arrival at every positive time. One fixed state dimension, integer drift of degree at most two and one fixed additive input direction suffice. Theorem 1.4 gives a separate five-segment proof of nonrecognizability. Its segment count applies to that construction. Appendix A proves the single-input assertion without a bound on the number of segments.
 
-## Rebuild and replay offline
+### Rebuild and replay offline
 
 Extract the full reproduction ZIP in a writable directory and enter `global-controllability-reproduction/`. All paths below start at that level. Install the dependencies in advance.
 
 * Python 3.10 or later with the standard library runs the main programs.
-* System pdfLaTeX with the packages in [source/README.md](source/README.md) builds the article.
+* System pdfLaTeX with the packages in [source/README.md](https://github.com/h-lu/polynomial-global-controllability/blob/v1.1.0/source/README.md) builds the article.
 
 ```sh
 python3 -B verify.py
@@ -36,7 +43,7 @@ python3 -B checks/pullback.py
 
 See [additional inputs and expected output](checks/README.md) for the 58-state example.
 
-## What the computations cover
+### What the computations cover
 
 The [data guide](reproduce/README.md) specifies the integer polynomials, term encoding, exact coefficient files, verifier input format and positive and negative examples. The programs regenerate the sample systems, check selected polynomial identities, and exercise the rational tests of Section 4. The 55- and 58-state examples illustrate the signed construction. The [older nonnegative construction](reproduce/LEGACY.md) is retained for regression testing. No example dimension is claimed as the universal dimension of Theorem 1.3.
 
