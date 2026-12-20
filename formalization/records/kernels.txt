@@ -1,0 +1,43 @@
+v1.1.0  DOI 10.5281/zenodo.25454345  pages 26  frozen files 60/60
+PDF SHA-256 b2c9f4891f267b538d0cf65ba5810a31dec57a29be96ee4f9912a7b16afc0a01
+Frozen SHA256SUMS SHA-256 ee3b49e0ea9fb7d2b9bd1fbc04db968c0946383eda26fdcfc6fd00542203c52d
+Sources SHA-256 13759d65a8e5056822134b4911f3a6edf640eb48c6d10a9dd55b167ffe91b473
+Original Bridge components 35, ported files 2, vendor files including licenses 73. Source scan passed.
+Tool SHA-256 leanexport 8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5
+Tool SHA-256 nanoda_bin 8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8
+Tool SHA-256 leanchecker 2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798
+Tool SHA-256 leanchecker-paranoid cd9a6ddb5fbf8f649c789dc905236e1ddee9fb32a323c141a4e63478f72e47b6
+Tool SHA-256 con-ron 4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef
+Tool SHA-256 con-leche a6380d68b4fb364189821dd4692569c11536de0a1e3aaefea06028c0d67bb193
+Tool SHA-256 lean4lean baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97
+Import path confined to the project, locked packages and Lean toolchain.
+Export SHA-256 cc12d02c015d96c46a2dff2a85239a9cea4aba58b1ee69ce0447c62f0d7b24e4
+Declaration counts {"axiom": 3, "ctors": 1221, "def": 12775, "opaque": 2, "quot": 4, "recs": 1069, "thm": 51060, "types": 1067}
+PASS 413 targets with proof terms, 67201 declarations, axioms Classical.choice, Quot.sound, propext
+Control nanoda_bin accepted original, rejected ill-typed copy (exit 101)
+Control leanchecker accepted original, rejected ill-typed copy (exit 1)
+Control leanchecker-paranoid accepted original, rejected ill-typed copy (exit 1)
+Control con-ron accepted original, rejected ill-typed copy (exit 1)
+Control con-leche accepted original, rejected ill-typed copy (exit 1)
+Control lean4lean accepted original, rejected ill-typed copy (exit 1)
+Checking nanoda_bin
+PASS nanoda_bin exit 0
+Checking leanchecker
+Lean default kernel accepts the solution
+PASS leanchecker exit 0
+Checking leanchecker-paranoid
+Lean default kernel accepts the solution
+PASS leanchecker-paranoid exit 0
+Checking con-ron
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: accepted 64907 declarations (--verified)
+PASS con-ron exit 0
+Checking con-leche
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: accepted 64907 declarations (--verified)
+PASS con-leche exit 0
+Checking lean4lean
+checked 64908 declarations
+PASS lean4lean exit 0
+PASS all six checkers on the same export
+Compressed export SHA-256 2340620ba838a6408ba018e6e122e2a6243056885880c97ef2a283f055fe4617 .scratch/theorem-1-3-cc12d02c015d.ndjson.gz

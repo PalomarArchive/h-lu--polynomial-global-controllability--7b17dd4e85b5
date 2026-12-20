@@ -1,0 +1,60 @@
+@[reducible] def PaperCheck.State : ℕ → Type :=
+fun n => Fin n → ℝ
+@[reducible] def PaperCheck.General : Type :=
+ℕ × ℕ × List (List (ℤ × ℕ × List ℕ × List ℕ))
+@[reducible] def PaperCheck.Drift : Type :=
+List (List (ℤ × List ℕ))
+def PaperCheck.valid : ℕ → Prop :=
+fun e =>
+  have s := ofNat General e;
+  0 < s.1 ∧
+    0 < s.2.1 ∧
+      s.2.2.length = s.1 ∧ ∀ row ∈ s.2.2, ∀ t ∈ row, 0 < t.2.1 ∧ (∀ i ∈ t.2.2.1, i < s.1) ∧ ∀ i ∈ t.2.2.2, i < s.2.1
+def PaperCheck.validDrift : ℕ → ℕ → Prop :=
+fun n e =>
+  have g := ofNat Drift e;
+  List.length g = n ∧ ∀ row ∈ g, ∀ t ∈ row, t.2.length ≤ 2 ∧ ∀ i ∈ t.2, i < n
+def PaperCheck.monomial : {n : ℕ} → State n → List ℕ → ℝ :=
+fun {n} x indices => (List.map (fun i => if h : i < n then x ⟨i, h⟩ else 0) indices).prod
+def PaperCheck.general : (e : ℕ) →
+  State (ofNat General e).2.1 → State (ofNat General e).1 → State (ofNat General e).1 :=
+fun e u x i =>
+  (List.map (fun t => ↑t.1 / ↑t.2.1 * monomial x t.2.2.1 * monomial u t.2.2.2) ((ofNat General e).2.2.getD ↑i [])).sum
+def PaperCheck.scalar : (n : ℕ) → ℕ → ℝ → State n → State n :=
+fun n e u x i =>
+  (List.map (fun t => ↑t.1 * monomial x t.2) (List.getD (ofNat Drift e) ↑i [])).sum + if ↑i + 1 = n then u else 0
+def PaperCheck.control : {U : Type} → (ℝ → U) → ℝ → Prop :=
+fun {U} u T =>
+  ∃ k τ v,
+    τ 0 = 0 ∧
+      τ (Fin.last k) = T ∧
+        StrictMono τ ∧
+          ∀ (i : Fin k) (t : ℝ), t ∈ Ico (τ i.castSucc) (τ i.succ) ∨ t = T ∧ i.succ = Fin.last k → u t = v i
+def PaperCheck.reaches : {n : ℕ} → {U : Type} → (U → State n → State n) → State n → ℝ → State n → Prop :=
+fun {n} {U} F p T q =>
+  ∃ u γ,
+    control u T ∧
+      γ 0 = p ∧
+        γ T = q ∧
+          AbsolutelyContinuousOnInterval γ 0 T ∧ ∀ᵐ (t : ℝ) ∂volume.restrict (Icc 0 T), HasDerivAt γ (F (u t) (γ t)) t
+def PaperCheck.free : {n : ℕ} → {U : Type} → (U → State n → State n) → Prop :=
+fun {n} {U} F => ∀ (p q : State n), ∃ T ≥ 0, reaches F p T q
+def PaperCheck.timed : {n : ℕ} → {U : Type} → (U → State n → State n) → Prop :=
+fun {n} {U} F => ∀ (p q : State n), ∀ T > 0, reaches F p T q
+def PaperCheck.piTwo : (ℕ → Prop) → Prop :=
+fun A => ∃ R, ComputablePred R ∧ ∀ (e : ℕ), A e ↔ ∀ (i : ℕ), ∃ a, R (e, i, a)
+def PaperCheck.sigmaTwo : (ℕ → Prop) → Prop :=
+fun A => piTwo fun e => ¬A e
+def PaperCheck.complete : ((ℕ → Prop) → Prop) → (ℕ → Prop) → Prop :=
+fun C A => C A ∧ ∀ (B : ℕ → Prop), C B → ∃ r, Computable r ∧ ∀ (e : ℕ), B e ↔ A (r e)
+def PaperCheck.classified : (ℕ → Prop) → (ℕ → Prop) → Prop :=
+fun ok P => (complete piTwo fun e => ok e ∧ P e) ∧ complete sigmaTwo fun e => ok e ∧ ¬P e
+def PaperCheck.statement : Prop :=
+(classified valid fun e => free (general e)) ∧
+  (classified valid fun e => timed (general e)) ∧
+    ∃ n,
+      0 < n ∧
+        (classified (validDrift n) fun e => free (scalar n e)) ∧ classified (validDrift n) fun e => timed (scalar n e)
+'PaperCheck.validity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperCheck.last_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperCheck.theorem_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]

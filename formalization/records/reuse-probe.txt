@@ -1,0 +1,52 @@
+def Dioph.{u} : {α : Type u} → Set (α → ℕ) → Prop :=
+fun {α} S => ∃ β p, ∀ (v : α → ℕ), v ∈ S ↔ ∃ t, p (Sum.elim v t) = 0
+IsPoly.{u_1} {α : Type u_1} : ((α → ℕ) → ℤ) → Prop
+Dioph.pow_dioph {α : Type} {f g : (α → ℕ) → ℕ} (df : Dioph.DiophFn f) (dg : Dioph.DiophFn g) :
+  Dioph.DiophFn fun v => f v ^ g v
+Nat.sum_four_squares (n : ℕ) : ∃ a b c d, a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 = n
+Nat.Partrec.Code.primrec_evaln : Primrec fun a => Nat.Partrec.Code.evaln a.1.1 a.1.2 a.2
+Nat.Partrec.Code.evaln_complete {c : Nat.Partrec.Code} {n x : ℕ} : x ∈ c.eval n ↔ ∃ k, x ∈ Nat.Partrec.Code.evaln k c n
+Nat.Partrec.Code.eval_curry (c : Nat.Partrec.Code) (n x : ℕ) : (c.curry n).eval x = c.eval (Nat.pair n x)
+Partrec.dom_re.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Primcodable α] [Primcodable β] {f : α →. β} (h : Partrec f) :
+  REPred fun a => (f a).Dom
+def ManyOneReducible.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [Primcodable α] → [Primcodable β] → (α → Prop) → (β → Prop) → Prop :=
+fun {α} {β} [Primcodable α] [Primcodable β] p q => ∃ f, Computable f ∧ ∀ (a : α), p a ↔ q (f a)
+ManyOneReducible.trans.{u_1, u_2, u_3} {α : Type u_1} {β : Type u_2} {γ : Type u_3} [Primcodable α] [Primcodable β]
+  [Primcodable γ] {p : α → Prop} {q : β → Prop} {r : γ → Prop} : p ≤₀ q → q ≤₀ r → p ≤₀ r
+IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [CompleteSpace E] {f : ℝ → E → E} {tmin tmax : ℝ} {t₀ : ↑(Set.Icc tmin tmax)} {x₀ x : E} {a r L K : NNReal}
+  (hf : IsPicardLindelof f t₀ x₀ a r L K) (hx : x ∈ Metric.closedBall x₀ ↑r) :
+  ∃ α, α ↑t₀ = x ∧ ∀ t ∈ Set.Icc tmin tmax, HasDerivWithinAt α (f t (α t)) (Set.Icc tmin tmax) t
+ODE_solution_unique_of_mem_Icc_right.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {v : ℝ → E → E}
+  {s : ℝ → Set E} {K : NNReal} {f g : ℝ → E} {a b : ℝ} (hv : ∀ t ∈ Set.Ico a b, LipschitzOnWith K (v t) (s t))
+  (hf : ContinuousOn f (Set.Icc a b)) (hf' : ∀ t ∈ Set.Ico a b, HasDerivWithinAt f (v t (f t)) (Set.Ici t) t)
+  (hfs : ∀ t ∈ Set.Ico a b, f t ∈ s t) (hg : ContinuousOn g (Set.Icc a b))
+  (hg' : ∀ t ∈ Set.Ico a b, HasDerivWithinAt g (v t (g t)) (Set.Ici t) t) (hgs : ∀ t ∈ Set.Ico a b, g t ∈ s t)
+  (ha : f a = g a) : Set.EqOn f g (Set.Icc a b)
+dist_le_of_approx_trajectories_ODE.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {v : ℝ → E → E}
+  {K : NNReal} {f g f' g' : ℝ → E} {a b εf εg δ : ℝ} (hv : ∀ (t : ℝ), LipschitzWith K (v t))
+  (hf : ContinuousOn f (Set.Icc a b)) (hf' : ∀ t ∈ Set.Ico a b, HasDerivWithinAt f (f' t) (Set.Ici t) t)
+  (f_bound : ∀ t ∈ Set.Ico a b, dist (f' t) (v t (f t)) ≤ εf) (hg : ContinuousOn g (Set.Icc a b))
+  (hg' : ∀ t ∈ Set.Ico a b, HasDerivWithinAt g (g' t) (Set.Ici t) t)
+  (g_bound : ∀ t ∈ Set.Ico a b, dist (g' t) (v t (g t)) ≤ εg) (ha : dist (f a) (g a) ≤ δ) (t : ℝ) :
+  t ∈ Set.Icc a b → dist (f t) (g t) ≤ gronwallBound δ (↑K) (εf + εg) (t - a)
+ContDiffAt.to_localInverse.{u_1, u_2, u_3} {𝕂 : Type u_1} [RCLike 𝕂] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕂 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕂 F] [CompleteSpace E] {f : E → F}
+  {f' : E ≃L[𝕂] F} {a : E} {n : WithTop ℕ∞} (hf : ContDiffAt 𝕂 n f a) (hf' : HasFDerivAt f (↑f') a) (hn : n ≠ 0) :
+  ContDiffAt 𝕂 n (hf.localInverse hf' hn) (f a)
+HasStrictFDerivAt.map_nhds_eq_of_equiv.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F}
+  {f' : E ≃L[𝕜] F} {a : E} [CompleteSpace E] (hf : HasStrictFDerivAt f (↑f') a) : Filter.map f (nhds a) = nhds (f a)
+IsCompact.elim_finite_subcover.{u, v} {X : Type u} [TopologicalSpace X] {s : Set X} {ι : Type v} (hs : IsCompact s)
+  (U : ι → Set X) (hUo : ∀ (i : ι), IsOpen (U i)) (hsU : s ⊆ ⋃ i, U i) : ∃ t, s ⊆ ⋃ i ∈ t, U i
+IsCompact.elim_finite_subcover_image.{u, u_1} {X : Type u} {ι : Type u_1} [TopologicalSpace X] {s : Set X} {b : Set ι}
+  {c : ι → Set X} (hs : IsCompact s) (hc₁ : ∀ i ∈ b, IsOpen (c i)) (hc₂ : s ⊆ ⋃ i ∈ b, c i) :
+  ∃ b' ⊆ b, b'.Finite ∧ s ⊆ ⋃ i ∈ b', c i
+ProperSpace.isCompact_closedBall.{u} {α : Type u} {inst✝ : PseudoMetricSpace α} [self : ProperSpace α] (x : α) (r : ℝ) :
+  IsCompact (Metric.closedBall x r)
+ContractingWith.fixedPoint.{u_1} {α : Type u_1} [MetricSpace α] {K : NNReal} (f : α → α) (hf : ContractingWith K f)
+  [Nonempty α] [CompleteSpace α] : α
+'GC.Arithmetic.prefix_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.proposition_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Target.integer_codes' depends on axioms: [propext, Classical.choice, Quot.sound]

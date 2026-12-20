@@ -1,0 +1,17 @@
+Hilbert10.REPred.dioph {n : ℕ} {R : (Fin n → ℕ) → Prop} (h : REPred R) : Dioph {x | R x}
+Hilbert10.dioph_iff_exists_fin_mvPolynomial {n : ℕ} (R : (Fin n → ℕ) → Prop) :
+  Dioph {x | R x} ↔ ∃ m p, Hilbert10.RepresentsNat p R
+def Hilbert10.RepresentsNat.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → MvPolynomial (α ⊕ β) ℤ → ((α → ℕ) → Prop) → Prop :=
+fun {α} {β} p R => ∀ (x : α → ℕ), R x ↔ ∃ y, (MvPolynomial.eval (Sum.elim (fun i => ↑(x i)) fun j => ↑(y j))) p = 0
+dimH_image_le_sardMoreiraBound_of_finrank_le.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] {k p : ℕ} {α : ↑unitInterval}
+  (hp_dom : p < Module.finrank ℝ E) (hk : k ≠ 0) {f : E → F} {s : Set E}
+  (hf : ∀ x ∈ s, ContDiffPointwiseHolderAt k α f x) (hs : ∀ x ∈ s, Module.finrank ℝ ↥(↑(fderiv ℝ f x)).range ≤ p) :
+  dimH (f '' s) ≤ ↑(sardMoreiraBound (Module.finrank ℝ E) k α p)
+brouwer_fixed_point.{u_1} {V : Type u_1} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] (s : Set V) :
+  Convex ℝ s → IsCompact s → s.Nonempty → ∀ (f : C(↑s, ↑s)), ∃ x, f x = x
+'Hilbert10.REPred.dioph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hilbert10.dioph_iff_exists_fin_mvPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'dimH_image_le_sardMoreiraBound_of_finrank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'brouwer_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]

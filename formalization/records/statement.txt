@@ -1,0 +1,661 @@
+def GC.Target.theorem_1_3 : Prop :=
+Target.general ∧ ∃ k, Target.fixed k
+def GC.Target.general : Prop :=
+(Target.classification Target.inputOK fun e => Global (Target.field (Denumerable.ofNat Target.System e))) ∧
+  Target.classification Target.inputOK fun e => Prescribed (Target.field (Denumerable.ofNat Target.System e))
+def GC.Target.fixed : ℕ → Prop :=
+fun k =>
+  (Target.classification (Target.driftOK (k + 1)) fun e => Global (Target.restricted k e)) ∧
+    Target.classification (Target.driftOK (k + 1)) fun e => Prescribed (Target.restricted k e)
+def GC.Target.classification : (ℕ → Prop) → (ℕ → Prop) → Prop :=
+fun ok P =>
+  (Arithmetic.Complete Arithmetic.Pi2 fun e => ok e ∧ P e) ∧ Arithmetic.Complete Arithmetic.Sigma2 fun e => ok e ∧ ¬P e
+def GC.Global.{u_1, u_2} : {E : Type u_1} →
+  {U : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → Prop :=
+fun {E} {U} [NormedAddCommGroup E] [NormedSpace ℝ E] F => ∀ (p q : E), ∃ T ≥ 0, Reach F p T q
+def GC.Prescribed.{u_1, u_2} : {E : Type u_1} →
+  {U : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → Prop :=
+fun {E} {U} [NormedAddCommGroup E] [NormedSpace ℝ E] F => ∀ (p q : E), ∀ T > 0, Reach F p T q
+def GC.NoPatch.{u_1, u_2} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → {U : Type u_2} → (U → E → E) → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {U} F =>
+  ∀ (D : Type) [inst_2 : NormedAddCommGroup D] [inst_3 : NormedSpace ℝ D] [FiniteDimensional ℝ D] (φ : D → E) (a : D),
+    ContDiffAt ℝ 2 φ a →
+      Function.Injective ⇑(fderiv ℝ φ a) → (∀ (u : U), Tangent φ a (F u)) → Function.Surjective ⇑(fderiv ℝ φ a)
+def GC.Barrier.{u_1, u_2} : {E : Type u_1} →
+  {U : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → [TopologicalSpace U] → (U → E → E) → Prop :=
+fun {E} {U} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace U] F =>
+  ∃ K,
+    K.Nonempty ∧
+      Kᶜ.Nonempty ∧
+        ∀ (T : ℝ),
+          0 ≤ T →
+            ∀ (u : ℝ → U) (x : ℝ → E),
+              ContinuousOn u (Set.Icc 0 T) →
+                (∀ s ∈ Set.Icc 0 T, HasDerivWithinAt x (F (u s) (x s)) (Set.Icc 0 T) s) → x 0 ∈ K → x T ∈ K
+def GC.Trajectory.{u_1, u_2} : {U : Type u_1} →
+  {E : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → E → ℝ → E → Prop :=
+fun {U} {E} [NormedAddCommGroup E] [NormedSpace ℝ E] F p T q =>
+  ∃ w u γ, duration w = T ∧ Plays u 0 w ∧ γ 0 = p ∧ γ T = q ∧ AbsolutelyContinuousOnInterval γ 0 T ∧ AEFlow F u γ 0 T
+def GC.AnyTransfer.{u_1, u_2} : {U : Type u_1} →
+  {E : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → E → ℝ → E → Prop :=
+fun {U} {E} [NormedAddCommGroup E] [NormedSpace ℝ E] F p T q =>
+  ∃ u γ, γ 0 = p ∧ γ T = q ∧ AbsolutelyContinuousOnInterval γ 0 T ∧ AEFlow F u γ 0 T
+def GC.lastSystem : {k : ℕ} → (Vec (k + 1) → Vec (k + 1)) → ℝ → Vec (k + 1) → Vec (k + 1) :=
+fun {k} g u x => g x + u • Pi.single (Fin.last k) 1
+def GC.Test.solution : {d ℓ : ℕ} → Test.Family d ℓ → (Fin (d + 1) → ℤ) → Prop :=
+fun {d ℓ} A k => k 0 = 1 ∧ ∀ (j : Fin ℓ), ∑ i, ∑ l, A j i l * (k i * k l) = 0
+def GC.Test.Unbounded : {d ℓ : ℕ} → Test.Family d ℓ → Fin (d + 1) → Prop :=
+fun {d ℓ} A r => ∀ (B : ℕ), ∃ k, Test.solution A k ∧ ↑B < |k r|
+GC.Test.rounding {d ℓ : ℕ} {A : Test.Family d ℓ} {x : Test.Point d} (hx : 5 < x 0 ∧ x 0 < 8)
+  (hq : ∀ (j : Fin ℓ), |Test.form A j x x| ≤ 3 / 4) (hc : Test.χ x ≤ 2 / (Test.K A * Test.R x)) :
+  ∃ k, Test.solution A k ∧ ∀ (i : Fin (d + 1)), |x i - Test.period (k i)| ≤ 4 / (Test.K A * Test.R x)
+GC.Test.positive {d ℓ : ℕ} {A : Test.Family d ℓ} {x Y : Test.Point d} {b : ℝ} {r : Fin (d + 1)} {v : Test.Planar d}
+  (hf : 0 < Test.forcing A r x b Y v) :
+  ∃ k, Test.solution A k ∧ |x r - Test.period (k r)| < 1 ∧ Test.forcing A r x b Y v ≤ x r ^ 2 / 4
+GC.Test.obstruction {d ℓ : ℕ} {A : Test.Family d ℓ} {r : Fin (d + 1)} (h : ¬Test.Unbounded A r) :
+  ∃ x y, ∀ T ≥ 0, ¬AnyTransfer (Test.damped A r) x T y
+GC.Test.five {d ℓ : ℕ} {T : ℝ} {A : Test.Family d ℓ} {r : Fin (d + 1)} (h : Test.Unbounded A r) (p q : Test.State d)
+  (ht : 0 < T) : ∃ w, List.length w = 5 ∧ duration w = T ∧ Run (Test.damped A r) p w q
+GC.Test.proposition_3_4 {d ℓ : ℕ} (A : Test.Family d ℓ) (r : Fin (d + 1)) :
+  (Global (Test.damped A r) ↔ Test.Unbounded A r) ∧ (Prescribed (Test.damped A r) ↔ Test.Unbounded A r)
+GC.Test.extended {d ℓ : ℕ} (A : Test.Family d ℓ) (r : Fin (d + 1)) :
+  NoPatch (aug (Integrator.extend (Test.damped A r))) ∧
+    (Test.Unbounded A r → Prescribed (Integrator.extend (Test.damped A r))) ∧
+      (¬Test.Unbounded A r → Barrier (Integrator.extend (Test.damped A r)))
+GC.Test.Codes.damped_upper {d : ℕ} (ℓ : ℕ) (r : Fin (d + 1)) :
+  (Arithmetic.Pi2 fun e => Global (Test.damped (Test.Codes.matrices d ℓ e) r)) ∧
+    (Arithmetic.Sigma2 fun e => ¬Global (Test.damped (Test.Codes.matrices d ℓ e) r)) ∧
+      (Arithmetic.Pi2 fun e => Prescribed (Test.damped (Test.Codes.matrices d ℓ e) r)) ∧
+        Arithmetic.Sigma2 fun e => ¬Prescribed (Test.damped (Test.Codes.matrices d ℓ e) r)
+GC.Multi.integer_bridge {n m : ℕ} (S : Multi n m) :
+  ∃ g,
+    (∀ (i : Fin (fixedDim n m)), ZPoly (fixedDim n m) 2 fun x => g x i) ∧
+      (NoPatch (aug S.field) →
+          Prescribed S.field →
+            ∀ (x y : Vec (n + pairs m * 2 + 1)), ∀ T > 0, Trajectory (rational (lastSystem g)) x T y) ∧
+        (Barrier S.field → ∃ x y, ∀ T ≥ 0, ¬AnyTransfer (lastSystem g) x T y)
+GC.Target.integer_codes {n m : ℕ} (S : Multi n m) :
+  ∃ e,
+    Target.driftOK (fixedDim n m) e ∧
+      (NoPatch (aug S.field) →
+          Prescribed S.field →
+            ∀ (x y : Vec (n + pairs m * 2 + 1)),
+              ∀ T > 0, Trajectory (rational (Target.restricted (n + pairs m * 2) e)) x T y) ∧
+        (Barrier S.field → ∃ x y, ∀ T ≥ 0, ¬AnyTransfer (Target.restricted (n + pairs m * 2) e) x T y)
+GC.Target.restricted_cases {n m : ℕ} (S : Multi n m) :
+  ∃ e,
+    Target.driftOK (fixedDim n m) e ∧
+      (NoPatch (aug S.field) →
+          Prescribed S.field →
+            Global (Target.restricted (n + pairs m * 2) e) ∧ Prescribed (Target.restricted (n + pairs m * 2) e)) ∧
+        (Barrier S.field →
+          ¬Global (Target.restricted (n + pairs m * 2) e) ∧ ¬Prescribed (Target.restricted (n + pairs m * 2) e))
+GC.Plant.exact_fold {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] {m : ℕ}
+  (Q : Plant X (Rotations.Planes m)) (hΩ : Q.Ω = Rotations.omega m) (hc : Q.c = Rotations.center m) (hg : OnPaths Q.g)
+  (hn : NoPatch (aug Q.multi)) (h : Prescribed Q.multi) : Prescribed Q.folded
+GC.Integrator.prescribed {X U : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup U] [NormedSpace ℝ U]
+  {F : U → X → X} [FiniteDimensional ℝ X] [FiniteDimensional ℝ U] (hf : OnPaths fun z => F z.2 z.1)
+  (hq : Integrator.QuadInput F) (hn : NoPatch (aug F)) (hc : Prescribed F) : Prescribed (Integrator.extend F)
+GC.Euler.checked_endpoint.{u_1} {n : ℕ} {R B : ℝ} {x y : Vec n} {U : Type u_1} {F : U → Vec n → Vec n} {T : ℝ}
+  {k N L : ℕ} (c : Euler.Checked F R B (↑L) (1 / ↑N) x (k * N) T y) (hr : 1 < R) (hb : 0 < B) (hL : 0 < L) (hN : 0 < N)
+  (he : B * 3 ^ (k * L) / ↑N < 1) : ∃ z, Reach F x T z ∧ dist z y < B * 3 ^ (k * L) / ↑N
+GC.Arithmetic.total_complete : Arithmetic.Complete Arithmetic.Pi2 Arithmetic.Total
+GC.theorem_1_3 :
+  (Arithmetic.Complete Arithmetic.Pi2 fun e =>
+      Target.inputOK e ∧ Target.FreeAC (Target.field (Denumerable.ofNat Target.System e))) ∧
+    (Arithmetic.Complete Arithmetic.Sigma2 fun e =>
+        Target.inputOK e ∧ ¬Target.FreeAC (Target.field (Denumerable.ofNat Target.System e))) ∧
+      (Arithmetic.Complete Arithmetic.Pi2 fun e =>
+          Target.inputOK e ∧ Target.TimedAC (Target.field (Denumerable.ofNat Target.System e))) ∧
+        (Arithmetic.Complete Arithmetic.Sigma2 fun e =>
+            Target.inputOK e ∧ ¬Target.TimedAC (Target.field (Denumerable.ofNat Target.System e))) ∧
+          ∃ k,
+            0 < k + 1 ∧
+              (Arithmetic.Complete Arithmetic.Pi2 fun e =>
+                  Target.driftOK (k + 1) e ∧ Target.FreeAC (Target.restricted k e)) ∧
+                (Arithmetic.Complete Arithmetic.Sigma2 fun e =>
+                    Target.driftOK (k + 1) e ∧ ¬Target.FreeAC (Target.restricted k e)) ∧
+                  (Arithmetic.Complete Arithmetic.Pi2 fun e =>
+                      Target.driftOK (k + 1) e ∧ Target.TimedAC (Target.restricted k e)) ∧
+                    Arithmetic.Complete Arithmetic.Sigma2 fun e =>
+                      Target.driftOK (k + 1) e ∧ ¬Target.TimedAC (Target.restricted k e)
+GC.Target.theorem_1_3_proved : Target.theorem_1_3
+GC.Target.theorem_1_3_AC :
+  (Target.classification Target.inputOK fun e => Target.FreeAC (Target.generalField e)) ∧
+    (Target.classification Target.inputOK fun e => Target.TimedAC (Target.generalField e)) ∧
+      (Target.classification (Target.driftOK Target.dimension) fun e => Target.FreeAC (Target.scalarField e)) ∧
+        Target.classification (Target.driftOK Target.dimension) fun e => Target.TimedAC (Target.scalarField e)
+def GC.Arithmetic.Pi2 : (ℕ → Prop) → Prop :=
+fun P => ∃ R, ComputablePred R ∧ ∀ (e : ℕ), P e ↔ ∀ (i : ℕ), ∃ j, R (e, i, j)
+def GC.Arithmetic.Sigma2 : (ℕ → Prop) → Prop :=
+fun P => Arithmetic.Pi2 fun e => ¬P e
+def GC.Arithmetic.Complete : ((ℕ → Prop) → Prop) → (ℕ → Prop) → Prop :=
+fun C P => C P ∧ ∀ (Q : ℕ → Prop), C Q → Q ≤₀ P
+def ManyOneReducible.{u_1, u_2} : {α : Type u_1} →
+  {β : Type u_2} → [Primcodable α] → [Primcodable β] → (α → Prop) → (β → Prop) → Prop :=
+fun {α} {β} [Primcodable α] [Primcodable β] p q => ∃ f, Computable f ∧ ∀ (a : α), p a ↔ q (f a)
+def GC.Target.valid : Target.System → Prop :=
+fun s =>
+  0 < s.1 ∧
+    0 < s.2.1 ∧
+      s.2.2.length = s.1 ∧ ∀ row ∈ s.2.2, ∀ t ∈ row, 0 < t.2.1 ∧ (∀ i ∈ t.2.2.1, i < s.1) ∧ ∀ i ∈ t.2.2.2, i < s.2.1
+def GC.Target.inputOK : ℕ → Prop :=
+fun e => Target.valid (Denumerable.ofNat Target.System e)
+def GC.Target.validDrift : ℕ → Target.Drift → Prop :=
+fun n s => List.length s = n ∧ ∀ row ∈ s, ∀ t ∈ row, t.2.length ≤ 2 ∧ ∀ i ∈ t.2, i < n
+def GC.Target.driftOK : ℕ → ℕ → Prop :=
+fun n e => Target.validDrift n (Denumerable.ofNat Target.Drift e)
+def GC.Target.field : (s : Target.System) → Vec s.2.1 → Vec s.1 → Vec s.1 :=
+fun s u x i =>
+  (List.map (fun t => ↑t.1 / ↑t.2.1 * Target.factors x t.2.2.1 * Target.factors u t.2.2.2) (s.2.2.getD ↑i [])).sum
+def GC.Target.drift : (n : ℕ) → Target.Drift → Vec n → Vec n :=
+fun n s x i => (List.map (Target.value x) (List.getD s ↑i [])).sum
+def GC.Target.restricted : (k : ℕ) → ℕ → ℝ → Vec (k + 1) → Vec (k + 1) :=
+fun k e => lastSystem (Target.drift (k + 1) (Denumerable.ofNat Target.Drift e))
+def GC.Solves.{u_1} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (E → E) → ℝ → (ℝ → E) → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] f T x =>
+  ∀ s ∈ Set.Icc 0 T, HasDerivWithinAt x (f (x s)) (Set.Icc 0 T) s
+def GC.Reach.{u_1, u_2} : {E : Type u_1} →
+  {U : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → E → ℝ → E → Prop :=
+fun {E} {U} [NormedAddCommGroup E] [NormedSpace ℝ E] F p T q => ∃ w, duration w = T ∧ Run F p w q
+def GC.Plays.{u_1} : {U : Type u_1} → (ℝ → U) → ℝ → Word U → Prop :=
+fun {U} u a x => List.brecOn (motive := fun x => ℝ → Prop) x (Plays._f u) a
+def GC.AEFlow.{u_1, u_2} : {U : Type u_1} →
+  {E : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → (ℝ → U) → (ℝ → E) → ℝ → ℝ → Prop :=
+fun {U} {E} [NormedAddCommGroup E] [NormedSpace ℝ E] F u γ a b =>
+  ∀ᵐ (t : ℝ), t ∈ Set.Icc a b → HasDerivAt γ (F (u t) (γ t)) t
+def GC.Target.FreeAC.{u_1, u_2} : {E : Type u_1} →
+  {U : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → Prop :=
+fun {E} {U} [NormedAddCommGroup E] [NormedSpace ℝ E] F => ∀ (p q : E), ∃ T ≥ 0, Trajectory F p T q
+def GC.Target.TimedAC.{u_1, u_2} : {E : Type u_1} →
+  {U : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → Prop :=
+fun {E} {U} [NormedAddCommGroup E] [NormedSpace ℝ E] F => ∀ (p q : E), ∀ T > 0, Trajectory F p T q
+GC.Target.general_syntax {n m : ℕ} (hn : 0 < n) (hm : 0 < m) (F : Vec m → Vec n → Vec n) :
+  (∃ e l, Denumerable.ofNat Target.System e = (n, m, l) ∧ Target.inputOK e ∧ Target.field (n, m, l) = F) ↔
+    ∃ g, ∀ (u : Vec m) (x : Vec n) (i : Fin n), F u x i = (MvPolynomial.aeval (Sum.elim x u)) (g i)
+GC.Target.scalar_syntax {k : ℕ} (F : ℝ → Vec (k + 1) → Vec (k + 1)) :
+  (∃ e, Target.driftOK (k + 1) e ∧ Target.restricted k e = F) ↔
+    ∃ g,
+      (∀ (i : Fin (k + 1)), MvPolynomial.totalDegree (g i) ≤ 2) ∧
+        ∀ (u : ℝ) (x : Vec (k + 1)), F u x = (fun i => (MvPolynomial.aeval x) (g i)) + u • Pi.single (Fin.last k) 1
+GC.Target.dimension_formula :
+  Target.dimension =
+    9 * (Target.dStar + 1) + Target.lStar + 4 + (6 * (Target.dStar + 1) + Target.lStar + 3 + 1) / 2 * 2 + 1
+GC.Target.scalar_polynomial (e : ℕ) (h : Target.driftOK Target.dimension e) :
+  ∃ g,
+    (∀ (i : Fin Target.dimension), MvPolynomial.totalDegree (g i) ≤ 2) ∧
+      ∀ (u : ℝ) (x : Vec (Target.kStar + 1)),
+        Target.scalarField e u x = (fun i => (MvPolynomial.aeval x) (g i)) + u • Pi.single (Fin.last Target.kStar) 1
+def GC.Quad.Realizes : (ℕ → ℕ → Prop) → {d ℓ : ℕ} → (ℕ → Test.Family d ℓ) → Fin (d + 1) → Prop :=
+fun R {d ℓ} A r => ∀ (e : ℕ) (t : ℤ), (∃ k, Test.solution (A e) k ∧ k r = t) ↔ ∃ N, t = ↑N ∧ R e N
+GC.Arithmetic.prefix_matrices :
+  ∃ d ℓ r a, ↑r = 1 ∧ Primrec a ∧ Quad.Realizes Arithmetic.Prefix (fun e => Test.Codes.matrices d ℓ (a e)) r
+GC.Arithmetic.total_matrices :
+  ∃ d ℓ r a, ↑r = 1 ∧ Primrec a ∧ ∀ (e : ℕ), Arithmetic.Total e ↔ Test.Unbounded (Test.Codes.matrices d ℓ (a e)) r
+def GC.Target.Implements : ℕ → (ℕ → Prop) → (ℕ → ℕ) → Prop :=
+fun k P c =>
+  Primrec c ∧
+    ∀ (e : ℕ),
+      Target.driftOK (k + 1) (c e) ∧
+        (P e → ∀ (x y : Vec (k + 1)), ∀ T > 0, Trajectory (Target.restricted k (c e)) x T y) ∧
+          (¬P e → ∃ x y, ∀ T ≥ 0, ¬AnyTransfer (Target.restricted k (c e)) x T y)
+GC.Target.fixed_complete :
+  ∃ d ℓ t,
+    Target.FollowsPaper d ℓ t ∧
+      Target.Implements (Test.Height.beforeLast d ℓ) Arithmetic.Total (Target.instantiate t) ∧
+        Target.fixed (Test.Height.beforeLast d ℓ)
+def GC.Target.Represents : Prop → ℕ → Prop :=
+fun A e =>
+  Target.driftOK Target.dimension e ∧
+    Target.inputOK (Target.includeCode Target.kStar e) ∧
+      (A ↔ Target.FreeAC (Target.scalarField e)) ∧
+        (A ↔ Target.TimedAC (Target.scalarField e)) ∧
+          (A ↔ Target.FreeAC (Target.generalField (Target.includeCode Target.kStar e))) ∧
+            (A ↔ Target.TimedAC (Target.generalField (Target.includeCode Target.kStar e)))
+GC.Target.total_programs :
+  Primrec Target.reduction ∧
+    (Primrec fun i => Target.includeCode Target.kStar (Target.reduction i)) ∧
+      ∃ c g,
+        ∀ (i : ℕ),
+          c.eval i = Part.some (Target.reduction i) ∧
+            g.eval i = Part.some (Target.includeCode Target.kStar (Target.reduction i)) ∧
+              Target.Represents (Arithmetic.Total i) (Target.reduction i)
+GC.Target.simultaneous_programs (P : ℕ → Prop) (hp : Arithmetic.Pi2 P) :
+  ∃ c g,
+    ∀ (i : ℕ),
+      ∃ e, c.eval i = Part.some e ∧ g.eval i = Part.some (Target.includeCode Target.kStar e) ∧ Target.Represents (P i) e
+GC.Target.simultaneous_failure_programs (P : ℕ → Prop) (hp : Arithmetic.Sigma2 P) :
+  ∃ c g,
+    ∀ (i : ℕ),
+      ∃ e,
+        c.eval i = Part.some e ∧
+          g.eval i = Part.some (Target.includeCode Target.kStar e) ∧
+            Target.driftOK Target.dimension e ∧
+              Target.inputOK (Target.includeCode Target.kStar e) ∧
+                (P i ↔ ¬Target.FreeAC (Target.scalarField e)) ∧
+                  (P i ↔ ¬Target.TimedAC (Target.scalarField e)) ∧
+                    (P i ↔ ¬Target.FreeAC (Target.generalField (Target.includeCode Target.kStar e))) ∧
+                      (P i ↔ ¬Target.TimedAC (Target.generalField (Target.includeCode Target.kStar e)))
+def GC.Cert.pointTest : (s : Target.System) → Vec s.1 → Vec s.1 → ℕ → Vec s.1 → Word (Vec s.2.1) → ℕ → ℕ → Prop :=
+fun s x q j w l R N =>
+  1 < ↑R ∧
+    Cert.major s R (List.length l) N < 1 ∧
+      Cert.Scan s R (Cert.mesh N) x (Cert.chunks N l) ∧
+        ‖Cert.endval s (Cert.mesh N) x (Cert.chunks N l) - q - Cert.mesh j • w‖ + Cert.major s R (List.length l) N <
+          Cert.mesh j
+def GC.Cert.passes : {C T : Type} → (C → T → List Cert.Pol) → Cert.CoverData C T → Prop :=
+fun {C T} P D => ∀ u ∈ Cert.grid D.1, ∃ b ∈ D.2, ∀ v ∈ Cert.grid D.1, ∃ t ∈ b.2, Cert.checkAt D.1 u v (P b.1 t)
+def GC.Cert.Verifies : (ℕ → Bool) → (Cert.Query → Bool) → (ℕ → Prop) → (ℕ → Prop) → Prop :=
+fun v b ok P =>
+  Primrec (Cert.accept v b) ∧
+    Primrec (Cert.reject v b) ∧
+      ∀ (e : ℕ),
+        (ok e ∧ P e ↔ ∀ (j : ℕ), ∃ a, Cert.accept v b (e, j, a) = true) ∧
+          (ok e ∧ ¬P e ↔ ∃ j, ∀ (a : ℕ), Cert.reject v b (e, j, a) = true)
+GC.Cert.compact_test {C T : Type} (P : C → T → List Cert.Pol) : Cert.Nested P ↔ ∃ D, Cert.passes P D
+GC.Cert.checks_iff (z : Cert.StreamR) (s : Target.System) (R N : ℕ) (x q w : Cert.PV) (j : ℕ) (l : List Cert.PA) :
+  Cert.Signs (Cert.checks s x q w j l R N) z ↔
+    Cert.pointTest s (Cert.vec z s.1 x) (Cert.vec z s.1 q) j (Cert.vec z s.1 w) (List.map (Cert.interpret z s.2.1) l) R
+      N
+GC.Cert.ordinary_iff (s : Target.System) : Global (Target.field s) ↔ ∀ (j : ℕ), ∃ d, Cert.ordinaryTest s j d
+GC.Cert.timed_iff (s : Target.System) : Prescribed (Target.field s) ↔ ∀ (j : ℕ), ∃ d, Cert.timedTest s j d
+GC.Target.verifier_specs :
+  (Cert.Verifies Cert.generalValid (Cert.generalTest false) Target.inputOK fun e =>
+      Target.FreeAC (Target.generalField e)) ∧
+    (Cert.Verifies Cert.generalValid (Cert.generalTest true) Target.inputOK fun e =>
+        Target.TimedAC (Target.generalField e)) ∧
+      (Cert.Verifies (Cert.scalarValid Target.kStar) (Cert.scalarTest Target.kStar false)
+          (Target.driftOK Target.dimension) fun e => Target.FreeAC (Target.scalarField e)) ∧
+        Cert.Verifies (Cert.scalarValid Target.kStar) (Cert.scalarTest Target.kStar true)
+          (Target.driftOK Target.dimension) fun e => Target.TimedAC (Target.scalarField e)
+GC.Target.general_free_pi2 :
+  Arithmetic.Complete Arithmetic.Pi2 fun e => Target.inputOK e ∧ Target.FreeAC (Target.generalField e)
+GC.Target.general_free_failure_sigma2 :
+  Arithmetic.Complete Arithmetic.Sigma2 fun e => Target.inputOK e ∧ ¬Target.FreeAC (Target.generalField e)
+GC.Target.general_timed_pi2 :
+  Arithmetic.Complete Arithmetic.Pi2 fun e => Target.inputOK e ∧ Target.TimedAC (Target.generalField e)
+GC.Target.general_timed_failure_sigma2 :
+  Arithmetic.Complete Arithmetic.Sigma2 fun e => Target.inputOK e ∧ ¬Target.TimedAC (Target.generalField e)
+GC.Target.scalar_free_pi2 :
+  Arithmetic.Complete Arithmetic.Pi2 fun e => Target.driftOK Target.dimension e ∧ Target.FreeAC (Target.scalarField e)
+GC.Target.scalar_free_failure_sigma2 :
+  Arithmetic.Complete Arithmetic.Sigma2 fun e =>
+    Target.driftOK Target.dimension e ∧ ¬Target.FreeAC (Target.scalarField e)
+GC.Target.scalar_timed_pi2 :
+  Arithmetic.Complete Arithmetic.Pi2 fun e => Target.driftOK Target.dimension e ∧ Target.TimedAC (Target.scalarField e)
+GC.Target.scalar_timed_failure_sigma2 :
+  Arithmetic.Complete Arithmetic.Sigma2 fun e =>
+    Target.driftOK Target.dimension e ∧ ¬Target.TimedAC (Target.scalarField e)
+def GC.Arithmetic.Decides : Nat.Partrec.Code → Arithmetic.Relation → Prop :=
+fun c R => ∀ (e i j : ℕ), ∃ b, c.eval (Nat.pair e (Nat.pair i j)) = Part.some b ∧ (b = 0 ↔ R (e, i, j))
+def GC.Arithmetic.search : Nat.Partrec.Code → ℕ → Nat.Partrec.Code :=
+fun c e => (c.curry e).rfind'.comp (Nat.Partrec.Code.id.pair Nat.Partrec.Code.zero)
+def GC.Arithmetic.machine : ℕ → ℕ → ℕ :=
+fun a e => Encodable.encode (Arithmetic.search (Denumerable.ofNat Nat.Partrec.Code a) e)
+GC.Arithmetic.machine_iff {R : Arithmetic.Relation} {a : ℕ}
+  (h : Arithmetic.Decides (Denumerable.ofNat Nat.Partrec.Code a) R) (e : ℕ) :
+  Arithmetic.Total (Arithmetic.machine a e) ↔ ∀ (i : ℕ), ∃ j, R (e, i, j)
+GC.Arithmetic.pinned_prefix :
+  ∃ d ℓ r tail,
+    ↑r = 1 ∧
+      0 < d ∧
+        0 < ℓ ∧
+          (∀ (e : ℕ) (j : Fin ℓ), Quad.Triangular (Test.Codes.matrices d ℓ (Test.Codes.pinCode tail e) j)) ∧
+            Quad.Realizes Arithmetic.Prefix (fun e => Test.Codes.matrices d ℓ (Test.Codes.pinCode tail e)) r
+def GC.Test.Codes.pinCode : ℕ → ℕ → ℕ :=
+fun tail e => Nat.pair (Nat.pair 0 e) tail
+def GC.Test.Height.system : {d ℓ : ℕ} →
+  Test.Family d ℓ → Fin (d + 1) → Test.Height.Control d ℓ → Test.Height.Space d ℓ → Test.Height.Space d ℓ :=
+fun {d ℓ} A r v z =>
+  have x := z.1.1.1.1.1;
+  have w := z.1.1.2;
+  (((((w.1.1, Test.planarField z.1.1.1.1.2 w.1.1 w.1.2 w.2.1), Test.Height.newHeight A r x z.1.1.1.2 w z.2 v.1.1 v.2),
+        v.1.1),
+      Test.Height.left A r x w + v.1.2),
+    Test.Height.cubic A r x w z.1.2 v.1.1 v.1.2 + v.2)
+def GC.Target.rotate : {n m : ℕ} → (Vec m → Vec n → Vec n) → Vec (fixedDim n m) → Vec (Dim n (pairs m)) :=
+fun {n m} F x =>
+  have z := decode x;
+  have w := z.1.2 - z.2 • Rotations.center (pairs m);
+  encode ((F ((cut ⋯) w) z.1.1, z.2 • (Rotations.omega (pairs m)) w), 0)
+def GC.Target.FollowsPaper : ℕ → ℕ → Target.Template → Prop :=
+fun d ℓ t =>
+  0 < d ∧
+    0 < ℓ ∧
+      Target.ReadyTemplate t ∧
+        ∃ r tail b,
+          ↑r = 1 ∧
+            0 < b ∧
+              (∀ (e : ℕ) (j : Fin ℓ), Quad.Triangular (Test.Codes.matrices d ℓ (Test.Codes.pinCode tail e) j)) ∧
+                Quad.Realizes Arithmetic.Prefix (fun e => Test.Codes.matrices d ℓ (Test.Codes.pinCode tail e)) r ∧
+                  ∀ (e : ℕ),
+                    Target.drift (Test.Height.beforeLast d ℓ + 1) (Target.driftAt t e) = fun x =>
+                      ↑b • Target.rotate (Test.Height.flattened ℓ r (Test.Codes.pinCode tail e)) x
+def GC.Target.instantiate : Target.Template → ℕ → ℕ :=
+fun t e => Encodable.encode (Target.driftAt t e)
+def GC.Target.compilePair : ℕ → ℕ → ℕ × ℕ :=
+fun a e =>
+  have t := Denumerable.ofNat Target.Template a;
+  have z := Target.instantiate t e;
+  (z, Target.includeCode (List.length t - 1) z)
+def GC.Target.compileSearch : ℕ → ℕ × ℕ → ℕ × ℕ :=
+fun t p => Target.compilePair t (Arithmetic.machine p.1 p.2)
+GC.Target.template_spec : Target.FollowsPaper Target.dStar Target.lStar Target.templateStar
+GC.Target.template_length : List.length Target.templateStar = Target.dimension
+GC.Target.reduction_formula :
+  ∃ r tail b,
+    ↑r = 1 ∧
+      0 < b ∧
+        (∀ (e : ℕ) (j : Fin Target.lStar),
+            Quad.Triangular (Test.Codes.matrices Target.dStar Target.lStar (Test.Codes.pinCode tail e) j)) ∧
+          Quad.Realizes Arithmetic.Prefix
+              (fun e => Test.Codes.matrices Target.dStar Target.lStar (Test.Codes.pinCode tail e)) r ∧
+            ∀ (e : ℕ) (u : ℝ) (x : Vec (Target.kStar + 1)),
+              Target.restricted Target.kStar (Target.reduction e) u x =
+                ↑b • Target.rotate (Test.Height.flattened Target.lStar r (Test.Codes.pinCode tail e)) x +
+                  u • Pi.single (Fin.last Target.kStar) 1
+GC.Target.pair_spec (i : ℕ) :
+  (Target.compilePair Target.tableIndex i).2 =
+      Target.includeCode Target.kStar (Target.compilePair Target.tableIndex i).1 ∧
+    Target.Represents (Arithmetic.Total i) (Target.compilePair Target.tableIndex i).1
+GC.Target.search_spec {a : ℕ} {R : Arithmetic.Relation}
+  (h : Arithmetic.Decides (Denumerable.ofNat Nat.Partrec.Code a) R) (e : ℕ) :
+  (Target.compileSearch Target.tableIndex (a, e)).2 =
+      Target.includeCode Target.kStar (Target.compileSearch Target.tableIndex (a, e)).1 ∧
+    Target.Represents (∀ (i : ℕ), ∃ j, R (e, i, j)) (Target.compileSearch Target.tableIndex (a, e)).1
+GC.Target.uniform_reductions (P : ℕ → Prop) (hp : Arithmetic.Pi2 P) :
+  ∃ a,
+    ∀ (e : ℕ),
+      (Target.compileSearch Target.tableIndex (a, e)).2 =
+          Target.includeCode Target.kStar (Target.compileSearch Target.tableIndex (a, e)).1 ∧
+        Target.Represents (P e) (Target.compileSearch Target.tableIndex (a, e)).1
+def GC.Cert.Regular : {n m : ℕ} → (Vec m → Vec n → Vec n) → Vec n → Vec n → Prop :=
+fun {n m} F p q => ∃ k, 0 < k ∧ ∃ a, Run F p (List.ofFn a) q ∧ Function.Surjective ⇑(fderiv ℝ (endpoint F p) a)
+GC.Cert.ordinary_rank {s : Target.System} (hs : Target.valid s) (h : Global (Target.field s)) (p q : Vec s.1) :
+  Cert.Regular (Target.field s) p q
+GC.Cert.clock_rank {s : Target.System} (h : Prescribed (Target.field s)) (p q : Vec s.1) {t : ℝ} (ht : 0 < t) :
+  Cert.Regular (Target.field (Cert.tick s)) (Cert.stamp 0 p) (Cert.stamp t q)
+def GC.Cert.Covers : {U : Type} → {n : ℕ} → (U → Vec n → Vec n) → Bool → ℕ → Prop :=
+fun {U} {n} F b j =>
+  if b = true then ∀ (p q : Vec n) (T : ℝ), ((p, q), T) ∈ Boxes.timed n j → Trajectory F p T q
+  else ∀ (p q : Vec n), (p, q) ∈ Boxes.ordinary n j → ∃ T ≥ 0, Trajectory F p T q
+def GC.Cert.certificate : Target.System → Cert.PV → Cert.PV → ℕ → Prop :=
+fun s p q d => Cert.passes (Cert.program s p q) (Denumerable.ofNat Cert.Data d)
+def GC.Cert.accept : (ℕ → Bool) → (Cert.Query → Bool) → Cert.Query → Bool :=
+fun validB test z => validB z.1 && test z
+def GC.Cert.reject : (ℕ → Bool) → (Cert.Query → Bool) → Cert.Query → Bool :=
+fun validB test z => validB z.1 && !test z
+def GC.Cert.checkAt : ℕ → Cert.Vertex → Cert.Vertex → List Cert.Pol → Prop :=
+fun k u v l => ∀ p ∈ l, Cert.Pol.uses k p ∧ ((Cert.evalFr u v p).add (Cert.Fr.neg (↑p.size, k))).positive
+GC.Cert.general_box {b : Bool} {e j a : ℕ} (h : Cert.accept Cert.generalValid (Cert.generalTest b) (e, j, a) = true) :
+  Target.inputOK e ∧ Cert.Covers (Target.field (Denumerable.ofNat Target.System e)) b j
+GC.Cert.scalar_box {k : ℕ} {b : Bool} {e j a : ℕ}
+  (h : Cert.accept (Cert.scalarValid k) (Cert.scalarTest k b) (e, j, a) = true) :
+  Target.driftOK (k + 1) e ∧ Cert.Covers (Target.restricted k e) b j
+GC.Examples.integrator_certificates (b : Bool) (j : ℕ) :
+  ∃ a, Cert.accept (Cert.scalarValid 0) (Cert.scalarTest 0 b) (Examples.integratorCode, j, a) = true
+GC.Examples.asymmetric_certificates :
+  (∀ (j : ℕ), ∃ a, Cert.accept Cert.generalValid (Cert.generalTest false) (Examples.asymCode, j, a) = true) ∧
+    ∀ (a : ℕ), Cert.reject Cert.generalValid (Cert.generalTest true) (Examples.asymCode, 0, a) = true
+GC.Examples.finite_escape (p q : Vec 1) (hp : 0 < p 0) : ¬Segment (Target.field Examples.escape 0) p (4096 / p 0) q
+GC.Examples.escape_rejected (p q w : Vec 1) (hp : 0 < p 0) (j R N : ℕ) :
+  ¬Cert.pointTest Examples.escape p q j w [(0, 4096 / p 0)] R N
+def GC.Cert.Direct.test : Target.System → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun s J H R M a E =>
+  s.1 ≤ s.2.1 ∧
+    M ≤ R ∧
+      2 * J * H + E < a * M ∧
+        J + H * (a * M + E) < R ∧ ∀ i ∈ List.range s.1, Cert.Direct.rowTest i R M a E (s.2.2.getD i [])
+def GC.Cert.Direct.short : Target.System → Bool → ℕ → Cert.Direct.Witness → Prop :=
+fun s b j w => Cert.Direct.test s (j + 1) (Cert.Direct.horizon b j) w.1 w.2.1 w.2.2.1 w.2.2.2
+def GC.Cert.boxTest : Bool → Cert.Query → Bool :=
+fun b q =>
+  have t := Nat.unpair q.2.2;
+  have z := (q.1, q.2.1, t.2);
+  if t.1 = 0 then Cert.Direct.trial b z else Cert.generalTest b z
+GC.JointAnalytic.brouwer_parameter.{u_1} {n k : ℕ} {U : Type u_1} [NormedAddCommGroup U] [NormedSpace ℝ U]
+  [FiniteDimensional ℝ U] {F : U → Vec n → Vec n} {p q : Vec n} {ρ : ℝ} (hf : JointAnalytic F) (hρ : 0 < ρ)
+  {W : Vec n → Params U k} (hW : Continuous W) (ht : ∀ (w : Vec n), ‖w‖ ≤ 1 → Tracks F p q ρ (W w) w) :
+  ∃ w, ‖w‖ ≤ 1 ∧ Run F p (List.ofFn (W w)) q
+GC.Cert.Direct.one_piece {s : Target.System} {J H R M a E : ℕ} {T : ℝ} (h : Cert.Direct.test s J H R M a E) (ht : 0 < T)
+  (ht₀ : 1 ≤ T * ↑H) (ht₁ : T ≤ ↑H) {p q : Vec s.1} (hp : ‖p‖ ≤ ↑J) (hq : ‖q‖ ≤ ↑J) :
+  ∃ u, Segment (Target.field s u) p T q
+GC.Cert.Direct.short_transfer {s : Target.System} {j : ℕ} {T : ℝ} {b : Bool} {c : Cert.Direct.Witness}
+  (h : Cert.Direct.short s b j c) {p q : Vec s.1} (hx : (p, q) ∈ Boxes.ordinary s.1 j)
+  (ht : 1 / ↑(Cert.Direct.horizon b j) ≤ T) (ht' : T ≤ ↑(Cert.Direct.horizon b j)) :
+  ∃ u, Segment (Target.field s u) p T q
+GC.Cert.general_boxTest {b : Bool} {e j a : ℕ} (h : Cert.accept Cert.generalValid (Cert.boxTest b) (e, j, a) = true) :
+  Target.inputOK e ∧ Cert.Covers (Target.field (Denumerable.ofNat Target.System e)) b j
+GC.Cert.scalar_boxTest {k : ℕ} {b : Bool} {e j a : ℕ}
+  (h : Cert.accept (Cert.scalarValid k) (Cert.scalarBoxTest k b) (e, j, a) = true) :
+  Target.driftOK (k + 1) e ∧ Cert.Covers (Target.restricted k e) b j
+GC.Target.box_verifier_specs (k : ℕ) :
+  (Cert.Verifies Cert.generalValid (Cert.boxTest false) Target.inputOK fun e => Target.FreeAC (Target.generalField e)) ∧
+    (Cert.Verifies Cert.generalValid (Cert.boxTest true) Target.inputOK fun e =>
+        Target.TimedAC (Target.generalField e)) ∧
+      (Cert.Verifies (Cert.scalarValid k) (Cert.scalarBoxTest k false) (Target.driftOK (k + 1)) fun e =>
+          Target.FreeAC (Target.restricted k e)) ∧
+        Cert.Verifies (Cert.scalarValid k) (Cert.scalarBoxTest k true) (Target.driftOK (k + 1)) fun e =>
+          Target.TimedAC (Target.restricted k e)
+def GC.Target.ReturnsBit : Nat.Partrec.Code → (Cert.Query → Bool) → Prop :=
+fun c b => ∀ (e j a : ℕ), c.eval (Nat.pair e (Nat.pair j a)) = Part.some (bif b (e, j, a) then 0 else 1)
+def GC.Target.DecisionPrograms : (ℕ → Bool) → (Cert.Query → Bool) → (ℕ → Prop) → (ℕ → Prop) → Prop :=
+fun v b ok P =>
+  ∃ c d,
+    Target.ReturnsBit c (Cert.accept v b) ∧
+      Target.ReturnsBit d (Cert.reject v b) ∧
+        ∀ (e : ℕ),
+          (∀ (j : ℕ), ((Arithmetic.search c e).eval j).Dom ↔ ∃ a, Cert.accept v b (e, j, a) = true) ∧
+            (ok e ∧ P e ↔ ∀ (j : ℕ), ∃ a, c.eval (Nat.pair e (Nat.pair j a)) = Part.some 0) ∧
+              (ok e ∧ ¬P e ↔ ∃ j, ∀ (a : ℕ), d.eval (Nat.pair e (Nat.pair j a)) = Part.some 0) ∧
+                have z := Target.compileSearch Target.tableIndex (Encodable.encode c, e);
+                z.2 = Target.includeCode Target.kStar z.1 ∧ Target.Represents (ok e ∧ P e) z.1
+GC.Target.all_decision_programs :
+  (Target.DecisionPrograms Cert.generalValid (Cert.boxTest false) Target.inputOK fun e =>
+      Target.FreeAC (Target.generalField e)) ∧
+    (Target.DecisionPrograms Cert.generalValid (Cert.boxTest true) Target.inputOK fun e =>
+        Target.TimedAC (Target.generalField e)) ∧
+      (Target.DecisionPrograms (Cert.scalarValid Target.kStar) (Cert.scalarBoxTest Target.kStar false)
+          (Target.driftOK Target.dimension) fun e => Target.FreeAC (Target.scalarField e)) ∧
+        Target.DecisionPrograms (Cert.scalarValid Target.kStar) (Cert.scalarBoxTest Target.kStar true)
+          (Target.driftOK Target.dimension) fun e => Target.TimedAC (Target.scalarField e)
+GC.Examples.escape_accepts (b : Bool) :
+  Cert.accept Cert.generalValid (Cert.boxTest b) (Examples.escapeCode, 0, Examples.escapeWitness) = true
+GC.Examples.escape_transfers (p q : Vec 1) (hp : ‖p‖ ≤ 1) (hq : ‖q‖ ≤ 1) :
+  Trajectory (Target.field Examples.escape) p 1 q
+GC.Examples.escape_boundary_rejected :
+  Cert.reject Cert.generalValid (Cert.boxTest false) (Examples.escapeCode, 0, Cert.shortCode (11, 1, 8, 2)) = true
+GC.Examples.timed_accepts :
+  Cert.accept (Cert.scalarValid 0) (Cert.scalarBoxTest 0 true) (Examples.integratorCode, 1, Examples.timedWitness) =
+    true
+GC.Examples.integrator_timed_box : Cert.Covers (Target.restricted 0 Examples.integratorCode) true 1
+def GC.Frozen.Control.{u_1} : {U : Type u_1} → (ℝ → U) → ℝ → Prop :=
+fun {U} u T =>
+  ∃ k τ v,
+    τ 0 = 0 ∧
+      τ (Fin.last k) = T ∧
+        StrictMono τ ∧
+          ∀ (i : Fin k) (t : ℝ), t ∈ Set.Ico (τ i.castSucc) (τ i.succ) ∨ t = T ∧ i.succ = Fin.last k → u t = v i
+def GC.Frozen.Steers.{u_1, u_2} : {U : Type u_1} →
+  {E : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → E → ℝ → E → Prop :=
+fun {U} {E} [NormedAddCommGroup E] [NormedSpace ℝ E] F p T q =>
+  ∃ u γ,
+    Frozen.Control u T ∧
+      γ 0 = p ∧
+        γ T = q ∧
+          AbsolutelyContinuousOnInterval γ 0 T ∧
+            ∀ᵐ (t : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc 0 T), HasDerivAt γ (F (u t) (γ t)) t
+def GC.Frozen.FreeTime.{u_1, u_2} : {E : Type u_1} →
+  {U : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → Prop :=
+fun {E} {U} [NormedAddCommGroup E] [NormedSpace ℝ E] F => ∀ (p q : E), ∃ T ≥ 0, Frozen.Steers F p T q
+def GC.Frozen.EveryTime.{u_1, u_2} : {E : Type u_1} →
+  {U : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → Prop :=
+fun {E} {U} [NormedAddCommGroup E] [NormedSpace ℝ E] F => ∀ (p q : E), ∀ T > 0, Frozen.Steers F p T q
+def GC.Frozen.Certified : (ℕ → Bool) → (Cert.Query → Bool) → (ℕ → Prop) → (ℕ → Prop) → Prop :=
+fun v b ok P =>
+  (Arithmetic.Complete Arithmetic.Pi2 fun e => ok e ∧ P e) ∧
+    (Arithmetic.Complete Arithmetic.Sigma2 fun e => ok e ∧ ¬P e) ∧
+      Cert.Verifies v b ok P ∧ Target.DecisionPrograms v b ok P
+GC.Frozen.steers_iff.{u_1, u_2} {U : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E] (F : U → E → E)
+  (p : E) (T : ℝ) (q : E) : Frozen.Steers F p T q ↔ Trajectory F p T q
+GC.Frozen.no_common_bound {T : ℝ} (ht : 0 < T) (M : ℝ) : ∃ u, Frozen.Control u T ∧ ∀ t ∈ Set.Icc 0 T, M < |u t|
+GC.Frozen.theorem_1_3_partition :
+  (Frozen.Certified Cert.generalValid (Cert.boxTest false) Target.inputOK fun e =>
+      Frozen.FreeTime (Target.generalField e)) ∧
+    (Frozen.Certified Cert.generalValid (Cert.boxTest true) Target.inputOK fun e =>
+        Frozen.EveryTime (Target.generalField e)) ∧
+      ∃ k,
+        0 < k + 1 ∧
+          (Frozen.Certified (Cert.scalarValid k) (Cert.scalarBoxTest k false) (Target.driftOK (k + 1)) fun e =>
+              Frozen.FreeTime (Target.restricted k e)) ∧
+            Frozen.Certified (Cert.scalarValid k) (Cert.scalarBoxTest k true) (Target.driftOK (k + 1)) fun e =>
+              Frozen.EveryTime (Target.restricted k e)
+def GC.Cert.OnDomain : {k : ℕ} → (s : Target.System) → Vec s.1 → Params (Vec s.2.1) k → Prop :=
+fun {k} s p a =>
+  ∀ᶠ (b : Fin k → Vec s.2.1 × ℝ) in nhds a,
+    (∀ (i : Fin k), 0 < (b i).2) ∧ Run (Target.field s) p (List.ofFn b) (endpoint (Target.field s) p b)
+GC.Cert.free_endpoint_rank {s : Target.System} (hs : Target.valid s) (h : Target.FreeAC (Target.field s))
+  (p q : Vec s.1) :
+  ∃ k,
+    0 < k ∧
+      ∃ a,
+        Cert.OnDomain s p a ∧
+          endpoint (Target.field s) p a = q ∧ Function.Surjective ⇑(fderiv ℝ (endpoint (Target.field s) p) a)
+GC.Cert.joint_endpoint_rank {s : Target.System} (h : Target.TimedAC (Target.field s)) (p q : Vec s.1) {T : ℝ}
+  (ht : 0 < T) :
+  ∃ k,
+    0 < k ∧
+      ∃ a,
+        Cert.OnDomain s p a ∧
+          endpoint (Target.field s) p a = q ∧
+            ∑ i, (a i).2 = T ∧
+              Function.Surjective ⇑(fderiv ℝ (fun b => (endpoint (Target.field s) p b, ∑ i, (b i).2)) a)
+def GC.Cert.outer : {n : ℕ} → Cert.Region n → Set (Cert.PairSpace n) :=
+fun {n} d => Metric.closedBall (Cert.centerVal n d.1) (Cert.mesh d.2.1)
+def GC.Cert.UniformFamily : (s : Target.System) → Cert.FamilyCode → Cert.PairSpace s.1 → ℝ → Prop :=
+fun s c z δ =>
+  ∀ (w : Vec s.1),
+    ‖w‖ ≤ 1 →
+      ∃ y, Run (Target.field s) z.1 (Cert.play s.2.1 c.2 w) y ∧ ‖y - z.2 - Cert.mesh c.1 • w‖ + δ < Cert.mesh c.1
+def GC.Cert.Supported : (s : Target.System) → Cert.Region s.1 → Prop :=
+fun s d => ∀ z ∈ Cert.outer d, Cert.UniformFamily s d.2.2 z (Cert.mesh d.2.1)
+def GC.Cert.CoverUsing : (s : Target.System) → Set (Cert.PairSpace s.1) → Set Cert.FamilyCode → Prop :=
+fun s K S => ∃ L, (∀ d ∈ L, Cert.Supported s d ∧ d.2.2 ∈ S) ∧ K ⊆ ⋃ d ∈ L, interior (Cert.outer d)
+def GC.Cert.FiniteCover : (s : Target.System) → Set (Cert.PairSpace s.1) → Prop :=
+fun s K => Cert.CoverUsing s K Set.univ
+def GC.Cert.families : ℕ → List Cert.FamilyCode :=
+fun d => List.map Prod.fst (Denumerable.ofNat Cert.Data d).2
+def GC.Cert.Uses : Set Cert.FamilyCode → ℕ → Prop :=
+fun S d => ∀ c ∈ Cert.families d, c ∈ S
+GC.Cert.outer_iff {n : ℕ} (d : Cert.Region n) (z : Cert.PairSpace n) :
+  z ∈ Cert.outer d ↔
+    (∀ (i : Fin n), |z.1 i - (d.1.1 i).val| ≤ Cert.mesh d.2.1) ∧
+      ∀ (i : Fin n), |z.2 i - (d.1.2 i).val| ≤ Cert.mesh d.2.1
+GC.Cert.neighborhood {s : Target.System} {c : Cert.FamilyCode} {z : Cert.PairSpace s.1}
+  (h : Cert.UniformFamily s c z 0) : ∃ d, d.2.2 = c ∧ z ∈ Cert.inner d ∧ Cert.Supported s d
+GC.Cert.supported_sound {s : Target.System} {z : Cert.PairSpace s.1} {d : Cert.Region s.1} (h : Cert.Supported s d)
+  (hz : z ∈ Cert.outer d) : ∃ w, Run (Target.field s) z.1 w z.2
+GC.Cert.supported_nonempty {s : Target.System} {d : Cert.Region s.1} (hn : 0 < s.1) (h : Cert.Supported s d) :
+  0 < List.length d.2.2.2
+GC.Cert.ordinary_using (s : Target.System) (j : ℕ) (S : Set Cert.FamilyCode) :
+  (∃ d, Cert.ordinaryTest s j d ∧ Cert.Uses S d) ↔ Cert.CoverUsing s (Boxes.ordinary s.1 j) S
+GC.Cert.timed_using (s : Target.System) (j : ℕ) (S : Set Cert.FamilyCode) :
+  (∃ d, Cert.timedTest s j d ∧ Cert.Uses S d) ↔ Cert.CoverUsing (Cert.tick s) (Cert.timeSlice s.1 j) S
+GC.Cert.checked_covers :
+  PrimrecPred Cert.freeCheck ∧
+    PrimrecPred Cert.timeCheck ∧
+      ∀ (e j : ℕ),
+        have s := Denumerable.ofNat Target.System e;
+        ((∃ d, Cert.freeCheck (e, j, d)) ↔ Cert.FiniteCover s (Boxes.ordinary s.1 j)) ∧
+          ((∃ d, Cert.timeCheck (e, j, d)) ↔ Cert.FiniteCover (Cert.tick s) (Cert.timeSlice s.1 j))
+def GC.WordTrajectory.{u_1, u_2} : {U : Type u_1} →
+  {E : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → E → Word U → ℝ → E → Prop :=
+fun {U} {E} [NormedAddCommGroup E] [NormedSpace ℝ E] F x v t y =>
+  duration v = t ∧
+    ∃ u γ,
+      Plays u 0 v ∧
+        γ 0 = x ∧
+          γ t = y ∧
+            AbsolutelyContinuousOnInterval γ 0 t ∧
+              ∀ᵐ (a : ℝ) ∂MeasureTheory.volume.restrict (Set.Icc 0 t), HasDerivAt γ (F (u a) (γ a)) a
+def GC.Cert.pieces : ℕ → ℕ :=
+fun d => (List.map (fun c => List.length c.2) (Cert.families d)).sum
+def GC.Cert.FromList : {U : Type} → {n m : ℕ} → ℕ → ℕ → (Vec m → U) → (U → Vec n → Vec n) → Vec n → ℝ → Vec n → Prop :=
+fun {U} {n m} d r g F p T q =>
+  ∃ c ∈ Cert.families d,
+    0 < List.length c.2 ∧
+      List.length c.2 ≤ Cert.pieces d ∧
+        ∃ w, ‖w‖ ≤ 1 ∧ WordTrajectory F p (List.map (fun a => (g a.1, a.2)) (Cert.play m c.2 w)) T q
+def GC.Cert.CoversWith : {U : Type} → {n m : ℕ} → Bool → ℕ → ℕ → (Vec m → U) → (U → Vec n → Vec n) → Prop :=
+fun {U} {n m} b j d g F =>
+  if b = true then ∀ (p q : Vec n) (t : ℝ), ((p, q), t) ∈ Boxes.timed n j → Cert.FromList d (n + 1) g F p t q
+  else ∀ (p q : Vec n), (p, q) ∈ Boxes.ordinary n j → ∃ t ≥ 0, Cert.FromList d n g F p t q
+GC.Cert.FromList.steers {d : ℕ} {T : ℝ} {U : Type} {n m r : ℕ} {F : U → Vec n → Vec n} {g : Vec m → U} {x y : Vec n}
+  (h : Cert.FromList d r g F x T y) :
+  ∃ v, 0 < List.length v ∧ List.length v ≤ Cert.pieces d ∧ WordTrajectory F x v T y ∧ Frozen.Steers F x T y
+GC.Cert.general_words {d j : ℕ} {b : Bool} {a : ℕ}
+  (h : Cert.accept Cert.generalValid (Cert.generalTest b) (a, j, d) = true) :
+  Target.inputOK a ∧ Cert.CoversWith b j d id (Target.field (Denumerable.ofNat Target.System a))
+GC.Cert.scalar_words {d j k a : ℕ} {b : Bool}
+  (h : Cert.accept (Cert.scalarValid k) (Cert.scalarTest k b) (a, j, d) = true) :
+  Target.driftOK (k + 1) a ∧ Cert.CoversWith b j d (fun u => u 0) (Target.restricted k a)
+def GC.SignedExamples.parabola : ℤ → Test.Family 2 1 :=
+fun a x => ![![0, 1, 0], ![0, 0, 0], ![0, 0, a]]
+def GC.SignedExamples.line : Test.Family 2 1 :=
+fun x => ![![-3, 1, 0], ![0, 0, 0], ![0, 0, 0]]
+def GC.SignedExamples.noPoint : Test.Family 2 1 :=
+fun x => ![![1, 0, 0], ![0, 1, 0], ![0, 0, 1]]
+def GC.SignedExamples.Realizes : (ℕ → ℕ) → Test.Family 2 1 → (ℕ → Prop) → Prop :=
+fun c A P =>
+  (∃ e, Test.Codes.matrices 2 1 e = A) ∧
+    ∀ (e : ℕ), Test.Codes.matrices 2 1 e = A → Target.driftOK (Test.Height.beforeLast 2 1 + 1) (c e) ∧ P (c e)
+def GC.SignedExamples.Positive : ℕ → Prop :=
+fun u =>
+  ∀ (x y : Vec (Test.Height.beforeLast 2 1 + 1)),
+    ∀ T > 0, Trajectory (Target.restricted (Test.Height.beforeLast 2 1) u) x T y
+def GC.SignedExamples.Negative : ℕ → Prop :=
+fun u => ∃ x y, ∀ T ≥ 0, ¬AnyTransfer (Target.restricted (Test.Height.beforeLast 2 1) u) x T y
+GC.SignedExamples.negative_only (k : Fin 3 → ℤ) (h : Test.solution (SignedExamples.parabola 1) k) : k 1 ≤ 0
+GC.SignedExamples.line_fibres (t : ℤ) : ∃ k, Test.solution SignedExamples.line k ∧ k 2 = t
+GC.SignedExamples.compiled_examples :
+  Test.Height.beforeLast 2 1 + 1 = 55 ∧
+    ∃ c b,
+      Primrec c ∧
+        Target.ByTemplate c ∧
+          0 < b ∧
+            Target.CompiledDrift c b (Test.Height.flattened 1 1) ∧
+              SignedExamples.Realizes c (SignedExamples.parabola 1) SignedExamples.Positive ∧
+                SignedExamples.Realizes c (SignedExamples.parabola (-1)) SignedExamples.Positive ∧
+                  SignedExamples.Realizes c SignedExamples.line SignedExamples.Negative ∧
+                    SignedExamples.Realizes c SignedExamples.noPoint SignedExamples.Negative
+def GC.Frozen.Obstructed.{u_1, u_2} : {U : Type u_1} →
+  {E : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → Prop :=
+fun {U} {E} [NormedAddCommGroup E] [NormedSpace ℝ E] F => ∃ x y, ∀ T ≥ 0, ¬AnyTransfer F x T y
+def GC.Frozen.Outputs : ℕ → Prop → ℕ × ℕ → Prop :=
+fun k P z =>
+  z.2 = Target.includeCode k z.1 ∧
+    Target.driftOK (k + 1) z.1 ∧
+      Target.inputOK z.2 ∧
+        (P ↔ Frozen.FreeTime (Target.restricted k z.1)) ∧
+          (P ↔ Frozen.EveryTime (Target.restricted k z.1)) ∧
+            (P ↔ Frozen.FreeTime (Target.generalField z.2)) ∧
+              (P ↔ Frozen.EveryTime (Target.generalField z.2)) ∧
+                (¬P → Frozen.Obstructed (Target.restricted k z.1) ∧ Frozen.Obstructed (Target.generalField z.2))
+GC.Frozen.one_compiler :
+  ∃ d ℓ t c g,
+    have k := Test.Height.beforeLast d ℓ;
+    have compile := Target.compileSearch (Encodable.encode t);
+    0 < k + 1 ∧
+      List.length t = k + 1 ∧
+        Target.FollowsPaper d ℓ t ∧
+          Primrec compile ∧
+            ∀ (a e : ℕ),
+              have z := compile (a, e);
+              c.eval (Nat.pair a e) = Part.some z.1 ∧
+                g.eval (Nat.pair a e) = Part.some z.2 ∧
+                  Frozen.Outputs k (Arithmetic.Total (Arithmetic.machine a e)) z ∧
+                    ∀ (R : Arithmetic.Relation),
+                      Arithmetic.Decides (Denumerable.ofNat Nat.Partrec.Code a) R →
+                        Frozen.Outputs k (∀ (i : ℕ), ∃ j, R (e, i, j)) z

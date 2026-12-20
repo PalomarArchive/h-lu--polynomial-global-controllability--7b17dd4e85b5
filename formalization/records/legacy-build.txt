@@ -1,0 +1,224 @@
+✔ [5802/5874] Built Bridge.Hierarchy (509ms)
+✔ [5804/5874] Built Bridge.Words (887ms)
+✔ [5806/5874] Built Bridge.Rounding (1.1s)
+✔ [5808/5874] Built Bridge.Flow (919ms)
+✔ [5810/5874] Built Bridge.Forcing (1.3s)
+✔ [5812/5874] Built Bridge.AC (908ms)
+✔ [5814/5874] Built Bridge.Path (1.3s)
+✔ [5816/5874] Built Bridge.Fold (1.4s)
+✔ [5818/5874] Built Bridge.Scale (836ms)
+✔ [5820/5874] Built Bridge.Polynomial (855ms)
+✔ [5822/5874] Built Bridge.Skew (922ms)
+✔ [5824/5874] Built Bridge.Reflection (1.0s)
+✔ [5826/5874] Built Bridge.Rotations (969ms)
+✔ [5828/5874] Built Bridge.Simulation (812ms)
+✔ [5830/5874] Built Bridge.Patch (1.1s)
+✔ [5832/5874] Built Bridge.Tangent (982ms)
+✔ [5834/5874] Built Bridge.Projection (1.1s)
+✔ [5836/5874] Built Bridge.FoldTangent (1.3s)
+✔ [5838/5874] Built Bridge.Coordinates (960ms)
+✔ [5840/5874] Built Bridge.Integrator (1.2s)
+✔ [5842/5874] Built Bridge.Rational (986ms)
+✔ [5844/5874] Built Bridge.Adjoin (1.0s)
+✔ [5846/5874] Built Bridge.Integer (961ms)
+✔ [5848/5874] Built Bridge.Boxes (817ms)
+✔ [5850/5874] Built Bridge.Amplitudes (979ms)
+✔ [5852/5874] Built Bridge.Euler (1.1s)
+✔ [5854/5874] Built Bridge.Obstruction (943ms)
+✔ [5856/5874] Built Bridge.Damped (1.3s)
+✔ [5858/5874] Built Bridge.Pieces (1.3s)
+✔ [5860/5874] Built Bridge.Wait (1.0s)
+✔ [5862/5874] Built Bridge.Five (761ms)
+✔ [5864/5874] Built Bridge.DampedPaths (1.3s)
+✔ [5866/5874] Built Bridge.Codes (784ms)
+✔ [5868/5874] Built Bridge.Targets (750ms)
+✔ [5870/5874] Built Bridge.Expansion (821ms)
+✔ [5872/5874] Built Bridge (632ms)
+Build completed successfully (5874 jobs).
+def GC.Target.theorem_1_3 : Prop :=
+Target.general ∧ ∃ k, Target.fixed k
+def GC.Target.general : Prop :=
+(Target.classification Target.inputOK fun e => Global (Target.field (Denumerable.ofNat Target.System e))) ∧
+  Target.classification Target.inputOK fun e => Prescribed (Target.field (Denumerable.ofNat Target.System e))
+def GC.Target.fixed : ℕ → Prop :=
+fun k =>
+  (Target.classification (Target.driftOK (k + 1)) fun e => Global (Target.restricted k e)) ∧
+    Target.classification (Target.driftOK (k + 1)) fun e => Prescribed (Target.restricted k e)
+def GC.Target.classification : (ℕ → Prop) → (ℕ → Prop) → Prop :=
+fun ok P =>
+  (Arithmetic.Complete Arithmetic.Pi2 fun e => ok e ∧ P e) ∧ Arithmetic.Complete Arithmetic.Sigma2 fun e => ok e ∧ ¬P e
+def GC.Global.{u_1, u_2} : {E : Type u_1} →
+  {U : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → Prop :=
+fun {E} {U} [NormedAddCommGroup E] [NormedSpace ℝ E] F => ∀ (p q : E), ∃ T ≥ 0, Reach F p T q
+def GC.Prescribed.{u_1, u_2} : {E : Type u_1} →
+  {U : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → Prop :=
+fun {E} {U} [NormedAddCommGroup E] [NormedSpace ℝ E] F => ∀ (p q : E), ∀ T > 0, Reach F p T q
+def GC.NoPatch.{u_1, u_2} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → {U : Type u_2} → (U → E → E) → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {U} F =>
+  ∀ (D : Type) [inst_2 : NormedAddCommGroup D] [inst_3 : NormedSpace ℝ D] [FiniteDimensional ℝ D] (φ : D → E) (a : D),
+    ContDiffAt ℝ 2 φ a →
+      Function.Injective ⇑(fderiv ℝ φ a) → (∀ (u : U), Tangent φ a (F u)) → Function.Surjective ⇑(fderiv ℝ φ a)
+def GC.Barrier.{u_1, u_2} : {E : Type u_1} →
+  {U : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → [TopologicalSpace U] → (U → E → E) → Prop :=
+fun {E} {U} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace U] F =>
+  ∃ K,
+    K.Nonempty ∧
+      Kᶜ.Nonempty ∧
+        ∀ (T : ℝ),
+          0 ≤ T →
+            ∀ (u : ℝ → U) (x : ℝ → E),
+              ContinuousOn u (Set.Icc 0 T) →
+                (∀ s ∈ Set.Icc 0 T, HasDerivWithinAt x (F (u s) (x s)) (Set.Icc 0 T) s) → x 0 ∈ K → x T ∈ K
+def GC.Trajectory.{u_1, u_2} : {U : Type u_1} →
+  {E : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → E → ℝ → E → Prop :=
+fun {U} {E} [NormedAddCommGroup E] [NormedSpace ℝ E] F p T q =>
+  ∃ w u γ, duration w = T ∧ Plays u 0 w ∧ γ 0 = p ∧ γ T = q ∧ AbsolutelyContinuousOnInterval γ 0 T ∧ AEFlow F u γ 0 T
+def GC.AnyTransfer.{u_1, u_2} : {U : Type u_1} →
+  {E : Type u_2} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → (U → E → E) → E → ℝ → E → Prop :=
+fun {U} {E} [NormedAddCommGroup E] [NormedSpace ℝ E] F p T q =>
+  ∃ u γ, γ 0 = p ∧ γ T = q ∧ AbsolutelyContinuousOnInterval γ 0 T ∧ AEFlow F u γ 0 T
+def GC.lastSystem : {k : ℕ} → (Vec (k + 1) → Vec (k + 1)) → ℝ → Vec (k + 1) → Vec (k + 1) :=
+fun {k} g u x => g x + u • Pi.single (Fin.last k) 1
+def GC.Test.solution : {d ℓ : ℕ} → Test.Family d ℓ → (Fin (d + 1) → ℤ) → Prop :=
+fun {d ℓ} A k => k 0 = 1 ∧ ∀ (j : Fin ℓ), ∑ i, ∑ l, A j i l * (k i * k l) = 0
+def GC.Test.Unbounded : {d ℓ : ℕ} → Test.Family d ℓ → Fin (d + 1) → Prop :=
+fun {d ℓ} A r => ∀ (B : ℕ), ∃ k, Test.solution A k ∧ ↑B < |k r|
+GC.Test.rounding {d ℓ : ℕ} {A : Test.Family d ℓ} {x : Test.Point d} (hx : 5 < x 0 ∧ x 0 < 8)
+  (hq : ∀ (j : Fin ℓ), |Test.form A j x x| ≤ 3 / 4) (hc : Test.χ x ≤ 2 / (Test.K A * Test.R x)) :
+  ∃ k, Test.solution A k ∧ ∀ (i : Fin (d + 1)), |x i - Test.period (k i)| ≤ 4 / (Test.K A * Test.R x)
+GC.Test.positive {d ℓ : ℕ} {A : Test.Family d ℓ} {x Y : Test.Point d} {b : ℝ} {r : Fin (d + 1)} {v : Test.Planar d}
+  (hf : 0 < Test.forcing A r x b Y v) :
+  ∃ k, Test.solution A k ∧ |x r - Test.period (k r)| < 1 ∧ Test.forcing A r x b Y v ≤ x r ^ 2 / 4
+GC.Test.obstruction {d ℓ : ℕ} {A : Test.Family d ℓ} {r : Fin (d + 1)} (h : ¬Test.Unbounded A r) :
+  ∃ x y, ∀ T ≥ 0, ¬AnyTransfer (Test.damped A r) x T y
+GC.Test.five {d ℓ : ℕ} {T : ℝ} {A : Test.Family d ℓ} {r : Fin (d + 1)} (h : Test.Unbounded A r) (p q : Test.State d)
+  (ht : 0 < T) : ∃ w, List.length w = 5 ∧ duration w = T ∧ Run (Test.damped A r) p w q
+GC.Test.proposition_3_4 {d ℓ : ℕ} (A : Test.Family d ℓ) (r : Fin (d + 1)) :
+  (Global (Test.damped A r) ↔ Test.Unbounded A r) ∧ (Prescribed (Test.damped A r) ↔ Test.Unbounded A r)
+GC.Test.extended {d ℓ : ℕ} (A : Test.Family d ℓ) (r : Fin (d + 1)) :
+  NoPatch (aug (Integrator.extend (Test.damped A r))) ∧
+    (Test.Unbounded A r → Prescribed (Integrator.extend (Test.damped A r))) ∧
+      (¬Test.Unbounded A r → Barrier (Integrator.extend (Test.damped A r)))
+GC.Test.Codes.damped_upper {d : ℕ} (ℓ : ℕ) (r : Fin (d + 1)) :
+  (Arithmetic.Pi2 fun e => Global (Test.damped (Test.Codes.matrices d ℓ e) r)) ∧
+    (Arithmetic.Sigma2 fun e => ¬Global (Test.damped (Test.Codes.matrices d ℓ e) r)) ∧
+      (Arithmetic.Pi2 fun e => Prescribed (Test.damped (Test.Codes.matrices d ℓ e) r)) ∧
+        Arithmetic.Sigma2 fun e => ¬Prescribed (Test.damped (Test.Codes.matrices d ℓ e) r)
+GC.Multi.integer_bridge {n m : ℕ} (S : Multi n m) :
+  ∃ g,
+    (∀ (i : Fin (fixedDim n m)), ZPoly (fixedDim n m) 2 fun x => g x i) ∧
+      (NoPatch (aug S.field) →
+          Prescribed S.field →
+            ∀ (x y : Vec (n + pairs m * 2 + 1)), ∀ T > 0, Trajectory (rational (lastSystem g)) x T y) ∧
+        (Barrier S.field → ∃ x y, ∀ T ≥ 0, ¬AnyTransfer (lastSystem g) x T y)
+GC.Target.integer_codes {n m : ℕ} (S : Multi n m) :
+  ∃ e,
+    Target.driftOK (fixedDim n m) e ∧
+      (NoPatch (aug S.field) →
+          Prescribed S.field →
+            ∀ (x y : Vec (n + pairs m * 2 + 1)),
+              ∀ T > 0, Trajectory (rational (Target.restricted (n + pairs m * 2) e)) x T y) ∧
+        (Barrier S.field → ∃ x y, ∀ T ≥ 0, ¬AnyTransfer (Target.restricted (n + pairs m * 2) e) x T y)
+GC.Target.restricted_cases {n m : ℕ} (S : Multi n m) :
+  ∃ e,
+    Target.driftOK (fixedDim n m) e ∧
+      (NoPatch (aug S.field) →
+          Prescribed S.field →
+            Global (Target.restricted (n + pairs m * 2) e) ∧ Prescribed (Target.restricted (n + pairs m * 2) e)) ∧
+        (Barrier S.field →
+          ¬Global (Target.restricted (n + pairs m * 2) e) ∧ ¬Prescribed (Target.restricted (n + pairs m * 2) e))
+GC.Plant.exact_fold {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] {m : ℕ}
+  (Q : Plant X (Rotations.Planes m)) (hΩ : Q.Ω = Rotations.omega m) (hc : Q.c = Rotations.center m) (hg : OnPaths Q.g)
+  (hn : NoPatch (aug Q.multi)) (h : Prescribed Q.multi) : Prescribed Q.folded
+GC.Integrator.prescribed {X U : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup U] [NormedSpace ℝ U]
+  {F : U → X → X} [FiniteDimensional ℝ X] [FiniteDimensional ℝ U] (hf : OnPaths fun z => F z.2 z.1)
+  (hq : Integrator.QuadInput F) (hn : NoPatch (aug F)) (hc : Prescribed F) : Prescribed (Integrator.extend F)
+GC.Euler.checked_endpoint.{u_1} {n : ℕ} {R B : ℝ} {x y : Vec n} {U : Type u_1} {F : U → Vec n → Vec n} {T : ℝ}
+  {k N L : ℕ} (c : Euler.Checked F R B (↑L) (1 / ↑N) x (k * N) T y) (hr : 1 < R) (hb : 0 < B) (hL : 0 < L) (hN : 0 < N)
+  (he : B * 3 ^ (k * L) / ↑N < 1) : ∃ z, Reach F x T z ∧ dist z y < B * 3 ^ (k * L) / ↑N
+GC.Arithmetic.total_complete : Arithmetic.Complete Arithmetic.Pi2 Arithmetic.Total
+'GC.reach_iff_trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Segment.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Segment.perturb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Solves.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Joint.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.OnPaths.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Patch.has_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.past_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.exact_arrival' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Tangent.partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.NoPatch.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Adjoin.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Adjoin.noPatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Integrator.ramp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Integrator.noPatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Integrator.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Plant.reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Plant.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Plant.omega_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Plant.spin_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Plant.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Rotations.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Rotations.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Plant.lift_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Plant.fold_noPatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Plant.exact_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.rational_prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Multi.fold_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Multi.fold_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Multi.drift_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.QPoly.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Multi.scaled_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Multi.integer_fold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Multi.scaled_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Multi.no_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Multi.integer_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Arithmetic.total_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Arithmetic.not_total_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Arithmetic.prefix_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Arithmetic.initial_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Euler.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Euler.Checked.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Euler.checked_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Boxes.exhaust_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Boxes.ordinary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Boxes.timed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Boxes.restricted_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.round_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.small_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.V_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.damping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.noPatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.moving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.reset_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.overshoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.choose_duration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.proposition_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.extended' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.Codes.matrices_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.Codes.test_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.Codes.projection_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Test.Codes.damped_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Target.valid_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Target.valid_drifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Target.encode_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Target.decode_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Target.general_trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Target.restricted_trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Target.integer_codes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GC.Target.restricted_cases' depends on axioms: [propext, Classical.choice, Quot.sound]

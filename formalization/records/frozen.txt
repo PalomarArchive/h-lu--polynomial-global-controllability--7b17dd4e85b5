@@ -1,0 +1,31 @@
+PASS SHA-256 for 60 files
+pdfTeX 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian)
+kpathsea version 6.4.1
+Built build/global-controllability.pdf in 3 passes.
+SHA-256  b2c9f4891f267b538d0cf65ba5810a31dec57a29be96ee4f9912a7b16afc0a01
+PASS SHA-256 for 60 files
+PASS rebuilt PDF SHA-256 b2c9f4891f267b538d0cf65ba5810a31dec57a29be96ee4f9912a7b16afc0a01
+PASS byte-identical to the enclosed reference PDF
+Title:           Global controllability of polynomial systems in the arithmetical hierarchy
+Subject:         Exact steering, Diophantine equations and the arithmetical hierarchy
+Keywords:        polynomial control systems, computability, global controllability
+Author:          Haibo Lu
+Creator:         LaTeX with hyperref
+Producer:        pdfTeX-1.40.28
+CreationDate:    Sun Dec 20 09:00:00 2026 JST
+ModDate:         Sun Dec 20 09:00:00 2026 JST
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           26
+Encrypted:       no
+Page size:       612 x 792 pts (letter)
+Page rot:        0
+File size:       465451 bytes
+Optimized:       no
+PDF version:     1.7
+Rebuilt PDF byte comparison against the frozen worktree passed.
