@@ -15,7 +15,7 @@ def digest(file):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--built", action="store_true",
-                        help="compare a local build with the archive's reference PDF")
+                        help="check the rebuilt PDF against its recorded digest and any enclosed reference")
     args = parser.parse_args()
     seen = set()
     for line in (ROOT/"SHA256SUMS").read_text(encoding="utf-8").splitlines():
@@ -35,11 +35,16 @@ def main():
     if args.built:
         src = ROOT/"output"/"pdf"/"global-controllability.pdf"
         dst = ROOT/"build"/src.name
-        if src not in seen or not dst.is_file():
-            raise SystemExit("run python3 -B source/build.py first")
-        if src.read_bytes() != dst.read_bytes():
-            raise SystemExit("PDFs differ. Compare the TeX versions and final logs.")
-        print(f"PASS byte-identical PDF {digest(dst)}")
+        record = ROOT/"source"/"PDF.sha256"
+        if record not in seen or not dst.is_file():
+            raise SystemExit("check the archive and run python3 -B source/build.py first")
+        if record.read_text(encoding="ascii").strip() != f"{digest(dst)}  build/{dst.name}":
+            raise SystemExit("PDF digest differs. Compare the TeX versions and final logs.")
+        print(f"PASS rebuilt PDF SHA-256 {digest(dst)}")
+        if src in seen:
+            if src.read_bytes() != dst.read_bytes():
+                raise SystemExit("rebuilt and reference PDFs differ")
+            print("PASS byte-identical to the enclosed reference PDF")
 
 
 if __name__ == "__main__":

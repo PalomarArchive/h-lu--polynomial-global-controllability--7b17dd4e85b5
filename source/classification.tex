@@ -1,11 +1,14 @@
 \section{Unbounded integer coordinates and prescribed time}\label{sec:hard}
 
-In \eqref{times} a fixed positive rate sufficed because we could
-wait as long as necessary. For a prescribed arrival time we instead
-need an arbitrarily large rate. We will arrange that a solution of
-\eqref{integer} provides a forcing of order $k_1^2$. A damping term
-prevents the accumulation of unbounded height by waiting at a
-solution with small $|k_1|$.
+The two time requirements in Definition~\ref{def:GC} can differ
+even for \eqref{direct}. If $P$ has an integer zero, the system is
+globally controllable by Theorem~\ref{thm:direct}.
+Yet \eqref{rate} and \eqref{costbound}
+give $\dot V\le 1/4+1/16=5/16$, so in time $T$ the height can
+increase by at most $5T/16$. To reach arbitrarily large heights
+at a prescribed time, we now use a forcing of order $k_1^2$
+at solutions of \eqref{integer}. Linear damping limits the gain
+from waiting at any one solution.
 
 \subsection{The integer problem}
 The relevant property of \eqref{integer} is
@@ -34,11 +37,11 @@ Consider the recursively enumerable set
 \begin{equation}\label{initialsegment}
  S=\{(e,N)\in\N^2:\text{machine }e\text{ halts on inputs }0,\ldots,N\}.
 \end{equation}
-It is recursively enumerable also as a subset of $\Z^2$. By the
-Davis--Putnam--Robinson--Matiyasevich theorem, every recursively
-enumerable subset of $\Z^a$ is the projection of the integer zeros of
-an integer polynomial \cite[Basic Theorem, p.~3]{Mat},
-\cite[Theorem~6.4]{PD}. Fix such a polynomial for $S$.
+It is recursively enumerable also as a subset of $\Z^2$. We use
+the integer form of the Davis--Putnam--Robinson--Matiyasevich
+theorem \cite[Theorem~6.4]{PD}. Every recursively enumerable
+subset of $\Z^a$ is the projection of the integer zeros of an
+integer polynomial. Fix such a polynomial for $S$.
 Apply the product substitutions of Section~\ref{sec:direct} before
 specializing $e$, and designate $N$ as $k_1$. The resulting numbers
 of variables and equations are fixed. Once this one finite polynomial is fixed, the coefficients after
@@ -53,9 +56,10 @@ $S$ as a subset of $\Z^2$. This proves the reduction.
 \subsection{A bound valid for every control}
 Multiplying $W(x_0)$ by $x_1^2$ in \eqref{rate} would also allow
 large errors in $Q_j(x)$ when $|x_1|$ is large. We amplify the tests
-as well. The new input $b$ will be close to $(K+1)R^2$ whenever the
-forcing is positive. Another input $Y$ then allows us to test
-$bQ_j(x)$ by a quadratic expression $x^\top A_jY$.
+as well. Positive forcing will require the new input $b$ to
+approximate $(K+1)R^2$ with relative error $O(1/R)$. With a second
+input $Y$ we can then test $bQ_j(x)$ using the quadratic
+expression $x^\top A_jY$.
 
 \begin{construction}\label{con:damped}
 Keep the states $(x,z,h)$ and inputs $(u,v)$ of \eqref{direct}, and
@@ -102,8 +106,10 @@ $W(x_0)>0$, so $6<x_0<7$, and
  \mathcal E+\tfrac12 b^2\chi(x)^2 < x_1^2 W(x_0)
  \le x_1^2/4\le R^2/4 .
 \end{equation}
-In particular $b> (K+1)R^2-R/2\ge KR^2>0$.
-It follows that $\chi(x)<1/(\sqrt2 KR)$, and that
+By \eqref{loss}, $|b-AR^2|<R/2$, or equivalently
+$|b/(AR^2)-1|<1/(2AR)$.
+Since $b>AR^2-R/2\ge KR^2>0$, we obtain
+$\chi(x)<1/(\sqrt2 KR)$ and
 \[
  \norm{x-Y/b}<1/(2KR),\qquad |x^\top A_jY/b|<1/(2KR).
 \]
@@ -121,8 +127,8 @@ Lemma~\ref{lem:positive} gives
 \begin{equation}\label{barrier}
  \dot V+V\le H_B,\qquad H_B=(7B+1)^2/4
 \end{equation}
-almost everywhere along every essentially bounded measurable
-control trajectory. Indeed, at positive values of $F$ we have
+almost everywhere along every trajectory driven by an essentially
+bounded measurable control. Indeed, at positive values of $F$ we have
 $|x_1|<7B+1$. Integrating \eqref{barrier} gives
 $V(t)-H_B\le e^{-t}(V(0)-H_B)$. Thus the proper closed set
 $\{V\le H_B\}$ contains the origin and is forward invariant.
@@ -140,15 +146,18 @@ For \eqref{damped}, global controllability is equivalent to
 be joined in every prescribed time $T>0$ by five constant segments.
 \end{proposition}
 \begin{proof}
-The invariant set in \eqref{barrier} proves necessity. For sufficiency
-assume \eqref{projection}, fix both states, and put $c=T/4$.
-For an integer solution $k$, write $x_*=\tau(1,k)$.
-As in the proof of Theorem~\ref{thm:direct}, move linearly to
-$x_*$, wait there, move linearly to zero, wait there, and move
-linearly to the final $x$. Use durations
+If \eqref{projection} fails, the proper closed set $\{V\le H_B\}$
+is forward invariant by \eqref{barrier}, so global controllability
+fails. Conversely, assume \eqref{projection}, fix both states and
+put $c=T/4$. For an integer solution $k$, write $x_*=\tau(1,k)$.
+For $0<\gamma<c$ and $s=2c-2\gamma$, we follow the path
+in \eqref{lengths} at constant velocity on each segment.
 \begin{equation}\label{lengths}
- \gamma,\quad c,\quad\gamma,\quad s=2c-2\gamma,\quad c,
-                    \qquad 0<\gamma<c .
+\begin{array}{c|ccccc}
+ \text{segment} &1&2&3&4&5\\ \hline
+ x & x_{\rm in}\to x_* & x_* & x_*\to0 &0&0\to x_{\rm out}\\
+ \text{duration}&\gamma&c&\gamma&s&c
+\end{array}
 \end{equation}
 On the moving pieces set $b=0$, $Y=0$, $v=0$. The final piece
 is independent of $k,\gamma$. Solve it backward to obtain the
@@ -195,8 +204,5 @@ and hence $h_4$. The last piece reaches the target at time $4c$.
 
 Lemma~\ref{lem:proj} and Proposition~\ref{prop:exact} prove both
 $\PiTwo$ lower bounds in Theorem~\ref{thm:class} for systems of
-fixed dimensions and degree four. The five-segment bound applies to the positive instances
-of this reduction. Definition~\ref{def:GC} permits an arbitrary
-finite number of segments. Complementing both sides of each
-many-one reduction gives the corresponding $\SiTwo$ lower bound
-for failure.
+fixed dimensions and degree four. Complementing both sides of each
+reduction gives the corresponding $\SiTwo$ lower bound for failure.

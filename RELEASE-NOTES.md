@@ -1,33 +1,45 @@
 # Global controllability of polynomial systems in the arithmetical hierarchy
 
-**Haibo Lu**  
+Haibo Lu  
 Shanghai Institute of Technology  
-20 December 2026
+20 December 2026, version 1.1.0
 
-[Article](output/pdf/global-controllability.pdf) · [Main LaTeX file](source/global-controllability.tex) · [Build instructions](source/README.md) · [Computational supplement](reproduce/README.md)
 
-Theorem 1.3 identifies the complexity of exact global steering and its failure. Theorem 1.4 gives a direct proof that no algorithm recognizes all and only the failures. Its five control segments introduce the construction used in Section 3 for the lower bound. Section 4 proves the upper bound by finite certificates. Section 5 treats control classes and Appendix A gives the fixed-dimensional system with one input.
+[Article](output/pdf/global-controllability.pdf) · [LaTeX source](source/global-controllability.tex) · [Build instructions](source/README.md) · [Computational supplement](reproduce/README.md) · [Lean scope](reproduce/lean/SCOPE.md)
 
-## Build the article
+Theorem 1.3 classifies global controllability and its failure as respectively \(\Pi^0_2\)-complete and \(\Sigma^0_2\)-complete under computable many-one reductions. This holds both for free arrival time and for exact arrival at every positive time. One fixed state dimension, integer drift of degree at most two and one fixed additive input direction suffice. Theorem 1.4 gives a separate five-segment proof of nonrecognizability. Its segment count applies to that construction. Appendix A proves the single-input assertion without a bound on the number of segments.
 
-Extract the ZIP to a writable directory. From the folder containing this file, use Python 3.10 or newer and a local installation of pdfLaTeX with the [listed packages](source/README.md).
+## Rebuild and replay offline
+
+Extract the full reproduction ZIP in a writable directory and enter `global-controllability-reproduction/`. All paths below start at that level. Install the dependencies in advance.
+
+* Python 3.10 or later with the standard library runs the main programs.
+* System pdfLaTeX with the packages in [source/README.md](source/README.md) builds the article.
 
 ```sh
 python3 -B verify.py
 python3 -B source/build.py
 python3 -B verify.py --built
+python3 -B reproduce/run.py --python-only
+python3 -B checks/finite.py
 ```
 
-The first command verifies the packaged files against `SHA256SUMS`. The second writes `build/global-controllability.pdf` from the seven TeX sources. The last command compares the result byte for byte with the reference PDF. The recorded TeX installation produces a 23-page article in three passes. Other TeX or font versions can change the PDF digest.
+The manifest covers 60 files. The reference installation produces a 26-page PDF in three passes with SHA-256 `b2c9f4891f267b538d0cf65ba5810a31dec57a29be96ee4f9912a7b16afc0a01`. The comparison reports `PASS byte-identical to the enclosed reference PDF`. The Python replay prints the first part of [EXPECTED.txt](reproduce/EXPECTED.txt) through `PASS Python`, including a deliberate rejection of an inadequate certificate. Its exit status should be zero. The last command adds a rational enclosure calculation and three clock tests. Its final line is `PASS finite checks`.
 
-## Optional computational checks
+The archived [Lean material](reproduce/lean/SCOPE.md) and its expected output are unchanged. No Lean checks were run in finalizing this version. The [supplement guide](reproduce/README.md) also documents the separate Lean 4.33.0 replay and the combined transcript check.
 
-The article builds without Lean or any files from `reproduce/`. To run the full supplement, use Python and Lean **4.33.0** with the standard library. Put the matching `lean` on the search path or set `LEAN` to its absolute path. The checks run offline.
+A further optional check uses SymPy 1.14.0 with mpmath 1.3.0.
 
 ```sh
-python3 -B reproduce/run.py
+python3 -B checks/pullback.py
 ```
 
-The full run prints [the expected transcript](reproduce/EXPECTED.txt) and ends with `PASS complete transcript matches EXPECTED.txt`. One intentionally inadequate cover must be rejected. To run only the rational computations and certificate tests, use `python3 -B reproduce/run.py --python-only` and expect `PASS Python`.
+See [additional inputs and expected output](checks/README.md) for the 58-state example.
 
-The [Lean files](reproduce/lean/SCOPE.md) check 43 selected algebraic statements under explicit hypotheses. Trajectory arguments and the computability classification are proved in the paper. The [supplement guide](reproduce/README.md) describes individual inputs, outputs and the scope of each check.
+## What the computations cover
+
+The [data guide](reproduce/README.md) specifies the integer polynomials, term encoding, exact coefficient files, verifier input format and positive and negative examples. The programs regenerate the sample systems, check selected polynomial identities, and exercise the rational tests of Section 4. The 55- and 58-state examples illustrate the signed construction. The [older nonnegative construction](reproduce/LEGACY.md) is retained for regression testing. No example dimension is claimed as the universal dimension of Theorem 1.3.
+
+The two Lean files contain 35 and 8 theorem declarations, including conditional algebraic results and earlier lemmas. They do not formalize the full proofs. The trajectory arguments, exact attainment from joint closure, the certificate theorem, Diophantine representation and complexity reductions remain mathematical arguments in the article. A finite certificate proves a statement on its specified box. Acceptance on one box does not establish global controllability.
+
+The [earlier manuscript](https://github.com/h-lu/polynomial-global-controllability/tree/b3770b2bb21a6429c335de3c776b41bae20221aa) is a separate 23-page version. This package is self-contained. The separate source-only archive supports the first three commands, with the last of those checking the recorded digest without an enclosed PDF.

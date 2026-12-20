@@ -26,23 +26,43 @@ $u,v$ gives arbitrary changes of $(\dot x,\dot z)$. Thus differences
 of the augmented fields span all spatial directions, and one field
 adds the time direction. This proves \eqref{tangent}.
 
-If \eqref{tangent} holds and from every $(p,0)$ the reachable
-closure contains $\R^n\times(0,\infty)$, then every prescribed-time
-transfer is exact. Indeed, from $(q,T)$ run the fields
-$-\widehat f_u$ for positive durations of sum less than $T$.
-By Lemma~\ref{lem:patch} and \eqref{tangent} their endpoints contain
-a nonempty open set in $\R^n\times(0,T)$. It meets the actual
-forward reachable set from $(p,0)$. Reversing the backward word
-and concatenating gives an exact transfer at $T$. The point of
-intersection has a clock coordinate $t$, so that the two actual
-words have durations $t$ and $T-t$.
+We will approximate both endpoint and arrival time. To recover
+an exact transfer we use an open set of backward endpoints.
+For a related intersection argument without a clock in the
+homogeneous case, see \cite[Proposition~6]{HC}.
+
+\begin{lemma}\label{lem:clock}
+Suppose a smooth control system on $\R^n$ satisfies \eqref{tangent}.
+For every $p\in\R^n$, suppose that the closure in $\R^{n+1}$ of
+the endpoints of finite control words from $(p,0)$ for the
+augmented system contains $\R^n\times(0,\infty)$. Then for all
+$p,q\in\R^n$ and $T>0$ a finite control word takes $p$ to $q$
+in time $T$.
+\end{lemma}
+\begin{proof}
+From $(q,T)$ run the fields $-\widehat f_u$ for positive durations
+of sum less than $T$. By Lemma~\ref{lem:patch} the endpoints contain
+a nonempty smooth patch tangent to all these fields, hence also
+to the $\widehat f_u$. By \eqref{tangent} the patch has dimension
+$n+1$, so it is open in $\R^n\times(0,T)$. The closure hypothesis
+therefore gives a point of the patch reached by an actual forward
+word from $(p,0)$. If the clock there reads $t$, the forward word
+has duration $t$ and the backward word has duration $T-t$.
+Reversing the latter and concatenating proves the assertion.
+\end{proof}
 
 We will use two operations on polynomial systems satisfying
 \eqref{tangent}. Both preserve this condition. If the old system
-also allows steering in every positive time, so does the new one. In both constructions a
-closed forward invariant set lifts under projection. If solutions
-exist on all finite intervals in both directions for essentially
-bounded measurable controls, the same is true after either operation.
+also allows steering in every positive time, so does the new one.
+For the negative instances we use the closed set $\{V\le H_B\}$
+from \eqref{barrier}, or $\{V\le0\}$ when there is no integer
+solution. Invariance here and below is for all essentially bounded
+measurable controls on finite intervals. Under each operation the
+projection onto the old state variables is surjective and takes
+trajectories to trajectories for controls of this class. Thus the
+inverse image of a nonempty proper closed forward invariant set
+remains such a set. Both operations also preserve existence on
+all finite intervals in both time directions for this control class.
 
 \smallskip
 \noindent\emph{Adjoining an independently controlled variable.}
@@ -69,14 +89,16 @@ For polynomial $f$ replace $\dot x=f(x,u)$ by
  \dot x=f(x,u),\qquad \dot u=w .
 \end{equation}
 Sontag and Qiao \cite[Theorem~5]{SQ} prove equivalence of
-ordinary controllability before and after this extension when the
-input set is open and connected.
-Here the local product argument applies to the $u$ directions.
+ordinary controllability before and after this extension for an
+open connected input set, here $\R^m$.
+For \eqref{tangent} the local product argument applies to the $u$ directions.
 The base patch is tangent to the old augmented fields for $u$ in
 an open box. At each base point their normal components are
 polynomials in $u$, so they vanish for all $u$. This gives
-\eqref{tangent}. On finite intervals $u$ stays bounded under
-bounded $w$, which also proves the existence and projection
+\eqref{tangent} for \eqref{int}. On finite intervals an essentially
+bounded measurable $w$ produces a bounded continuous $u$, so the
+old state solves the original equation with an admissible
+measurable control. This proves the existence and projection
 assertions.
 
 To join two extended states, choose an old control word giving
@@ -86,10 +108,11 @@ between pieces and at the end, including the prescribed initial
 and final values of $u$. The derivative $w$ is piecewise constant.
 Along the ramps $u$ remains bounded independently of the ramp
 durations. On a compact neighborhood of each old switching point
-the field is bounded, so the ramp maps tend locally to the identity.
+the field is bounded, so the ramp maps on $x$ tend locally to the identity.
 Continuous dependence on the remaining pieces gives convergence
-of both the endpoint and total time. The criterion following
-\eqref{tangent} now gives exact arrival.
+of both the endpoint and total time. This gives the closure
+hypothesis of Lemma~\ref{lem:clock} for \eqref{int}. Together with
+\eqref{tangent} it gives exact arrival at the requested time.
 
 \subsection{Two changes of the height coordinate}
 Apply \eqref{int} to all inputs of \eqref{damped}. Write $H$ for
@@ -147,6 +170,8 @@ quadratic and affine in the inputs. Both changes of height
 are polynomial diffeomorphisms with polynomial inverses. Thus all
 properties established for the extensions pass to the new variables,
 with no restrictions on initial or terminal auxiliary states.
+In particular, the invariant set is described by substituting the
+two expressions for $H$ and $h_1$ in the original height inequality.
 
 Writing $X=(q,\rho,\zeta,h_2)$ and $w=(\nu,\mu,\kappa)$ gives
 \begin{equation}\label{multi}
@@ -178,10 +203,14 @@ as states and take the scalar input $v_*$ in
  &\quad \dot\alpha&=v_* .
 \end{aligned}
 \end{equation}
-The drift is quadratic and rational. On any finite interval we
-can solve first for $\alpha$, then for $y$ by a linear equation,
-then for $X$ with bounded input $C(y-\alpha c)$, also backward.
-Every old closed invariant set pulls back to one for \eqref{scalar}.
+The drift is quadratic and rational. Given an essentially bounded
+measurable $v_*$ on a finite interval, we integrate first for
+$\alpha$, then solve a linear equation for $y$. The resulting
+input $C(y-\alpha c)$ to \eqref{multi} is continuous and bounded.
+Thus $X$ also exists throughout the interval, in either time
+direction. In particular the set obtained from $\{V\le H_B\}$
+in the bounded case pulls back under $(X,y,\alpha)\mapsto X$
+to a forward invariant set for \eqref{scalar}.
 
 We prove the steering assertion for \eqref{scalar} in three
 steps. For background on enlarging
@@ -285,7 +314,7 @@ This simulates a word of \eqref{multi} segment by segment, with
 the same durations. Translations set the final $y,\alpha$ arbitrarily.
 When \eqref{projection} holds, \eqref{multi} allows every transfer
 at every positive time. Thus $\mathcal C$ contains every state at
-every positive time.
+every positive time, as required in Lemma~\ref{lem:clock}.
 
 \smallskip
 \noindent\textbf{Step 3. Exactness.}
@@ -304,7 +333,8 @@ The patch is locally a product over $(X,\theta)$. Its base is tangent
 to $(g(X)+B(X)C(y-\alpha c),1)$ for $(y,\alpha)$ in an open box.
 Affine dependence and surjectivity of $C$ give tangency to every
 augmented field of \eqref{multi}. Thus \eqref{tangent} passes to
-\eqref{scalar}. The criterion following \eqref{tangent} gives
+\eqref{scalar}. When \eqref{projection} holds, Step~2 supplies
+the other hypothesis of Lemma~\ref{lem:clock}, so we obtain
 exact steering at each positive time.
 
 \subsection{Integer coefficients and separation of fixed boxes}
@@ -330,7 +360,8 @@ separation allows essentially bounded measurable controls.
 Use \eqref{initialsegment} with a machine that ignores its input
 and simulates a specified computation. If that computation halts,
 \eqref{projection} holds. If it never halts, there is no solution
-and $\{V\le0\}$ is invariant. Its pullback to \eqref{scalar} uses
+and $\{V\le0\}$ is forward invariant even for essentially bounded
+measurable controls. Its pullback to \eqref{scalar} uses
 \[
  V=h_2+P_*(q,\rho,\zeta)+\ip{z}{U(x)},\qquad
  P_*=\sum_i\rho_i Q_i^*+\sum_j\zeta_j L_j .
@@ -351,7 +382,9 @@ nonhalting computations.
 \end{proof}
 
 The same clearing of denominators applies to all instances of
-Lemma~\ref{lem:proj}, including bounded nonempty projections.
-The transformations are effective and the dimensions in \eqref{counts}
+Lemma~\ref{lem:proj}, including those for which
+$\{|k_1|:k\text{ solves }\eqref{integer}\}$ is nonempty and bounded.
+In that case we use the pullback of $\{V\le H_B\}$, where $B$
+bounds this set of absolute values. The transformations are effective and the dimensions in \eqref{counts}
 are fixed there. This proves the lower bounds for \eqref{one} and
 completes the proof of Theorem~\ref{thm:class}.

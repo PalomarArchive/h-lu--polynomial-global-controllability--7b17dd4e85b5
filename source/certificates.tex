@@ -5,9 +5,11 @@ For each integer $j\ge1$ we will search for a finite certificate
 covering all pairs in $[-j,j]^{2n}$. It must guarantee both exact
 arrival and existence throughout the selected trajectories. An
 approximation of a single endpoint would give neither conclusion.
-For homogeneous drift a related construction based on a regular
-return to zero appears in \cite[\S\S2--3]{HC}. We allow the
-durations to vary and cover the whole space of ordered pairs.
+For homogeneous drift, \cite[Lemma~2 and Theorem~4]{HC}
+uses a full-rank return to zero, strict inequalities on endpoint
+coordinates and bounds along the whole trajectory. Here we allow
+the durations to vary and construct local certificates about
+arbitrary ordered pairs.
 
 \subsection{Full rank at a prescribed target}
 For $k\ge1$ write $p=((t_i,u_i))_{i=1}^k$ for the durations $t_i>0$
@@ -179,9 +181,8 @@ box is constant on each such cell. We have proved
 Indeed, in a globally controllable system the local certificates
 cover each compact box and have a finite subcover there. Conversely,
 each ordered pair belongs to some box and the fixed point argument
-gives the transfer. Complementation gives the second equivalence.
-Failure requires a radius for which \emph{every} proposed finite
-cover fails. This proves the $\PiTwo$ and $\SiTwo$ upper bounds.
+gives the transfer. Taking complements among valid codes gives
+the second equivalence and thus both upper bounds.
 
 An equivalent test for ordinary controllability covers just the
 diagonal $\{(x,x):x\in[-j,j]^n\}$ for each $j$. Indeed, if
@@ -199,12 +200,16 @@ by the clock $\dot\theta=1$, with $\theta(0)=0$. For fixed $x$ and
 target $(y,T)$, the augmented images with total duration less than
 $T$ cover $\R^n\times(0,T)$ under the prescribed-time hypothesis.
 Sard's theorem gives a point of rank $n+1$ at some time $t<T$.
-Append a fixed word of duration $T-t$ to reach $y$. As in
-\eqref{rank}, the rank is preserved. Use parameter boxes of dimension
-$n+1$ in \eqref{cert} and the augmented equations in \eqref{etest}.
-One may thicken the initial clock value to a small rational
-neighborhood by the same strict slack argument. On the slice
-$\theta(0)=0$, the boxes to be covered are now
+Append a fixed word of duration $T-t$ to reach $y$. Its derivative
+in the initial state and clock is block diagonal with an invertible
+state block and clock entry one, so the rank is preserved.
+Use parameter boxes of dimension $n+1$ in \eqref{cert} and the
+augmented equations in \eqref{etest}. Shifting the initial clock
+by $\delta$ changes only the final clock, by $\delta$.
+Thus the strict margin in \eqref{cert} allows a closed rational
+interval about zero for the initial clock, with zero in its
+interior. We require coverage only on the slice $\theta(0)=0$,
+where the boxes are
 \[
  [-j,j]^{2n}\times[1/j,j],\qquad j\ge1 .
 \]

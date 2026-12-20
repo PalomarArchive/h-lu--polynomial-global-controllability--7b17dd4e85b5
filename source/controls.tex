@@ -3,10 +3,14 @@
 The reductions give steering with piecewise constant controls and
 obstructions valid even for essentially bounded measurable controls.
 For the upper bounds we pass from measurable steering to control words.
-For ordinary controllability Grasse and Sussmann \cite{GS} obtain
-piecewise constant controls with full rank in the durations
-\cite[Theorem~4]{SQ}. We treat both time conventions and allow
-a further restriction to rational amplitudes.
+By a result of Grasse and Sussmann \cite{GS}, as stated by
+Sontag and Qiao \cite[pp.~122, 124, Theorem~4]{SQ}, ordinary global
+controllability with essentially bounded measurable controls
+implies that every pair can be joined by a word for which the
+endpoint map has full rank in the durations alone, with the
+amplitudes fixed. In \eqref{rank} we varied both durations and
+amplitudes. We give an argument for both time conventions that
+also permits a restriction to rational amplitudes.
 
 We first record a local observation about flows that will also be
 used in Appendix~\ref{app:one}. A word of vector fields acts by their
@@ -15,15 +19,22 @@ its duration.
 
 \begin{lemma}\label{lem:patch}
 Fix a point $p$ and a nonempty family of smooth vector fields on
-Euclidean space. Among positive-duration words from $p$ of total
-duration less than a given $\delta>0$, let $r$ be the largest rank
-of an endpoint map with respect to the durations. Their endpoints
-contain a nonempty embedded smooth patch of dimension $r$ to which
-all the fields are tangent. If instead arbitrary signed durations
-are allowed with no total time bound, the corresponding patch can
-be taken through $p$.
+Euclidean space. For each word from $p$, take the rank of its
+endpoint map with respect to the durations, keeping the list of
+fields fixed.
+
+For $\delta>0$ let $r_+(\delta)$ be the maximum rank over all words
+with positive durations of sum less than $\delta$. Their endpoints
+contain a nonempty embedded smooth patch of dimension $r_+(\delta)$
+tangent to every field in the family.
+
+Let $r_{\pm}$ be the maximum rank over all words with arbitrary
+signed durations and no total time bound. Their endpoints contain
+an embedded smooth patch of dimension $r_{\pm}$ through $p$
+tangent to every field in the family.
 \end{lemma}
 \begin{proof}
+Write $r$ for the maximum in the case under consideration.
 There is a word attaining the maximum since the possible ranks
 are integers between zero and the dimension of the space.
 In the signed case append the fixed inverse of that word. The
@@ -65,16 +76,16 @@ inverted and concatenated. Through every point $p$,
 Lemma~\ref{lem:patch} gives a patch in its orbit tangent to all
 these fields and hence, by continuity, to all real control fields.
 
-A measurable trajectory through $p$ stays in the patch for a short
-interval on both sides of that time, within its domain. In local
+A trajectory through $p$ driven by an essentially bounded
+measurable control stays in the patch for a short interval on both
+sides of that time, within its domain. In local
 coordinates flattening the patch, the normal components of the
 fields vanish when the normal coordinate vanishes. The fields are
 locally Lipschitz in the state uniformly over bounded amplitudes.
 Gronwall's inequality applied to the normal coordinate gives the
 assertion. Orbit membership is therefore locally constant along
-the trajectory and hence constant on its interval. Under ordinary
-measurable global controllability there is just one orbit in
-state space. In the clock case
+the trajectory and hence constant on its interval. Global controllability with such controls therefore gives a
+single orbit in state space. In the clock case
 any two space-time points have a common later point reachable
 from both by the prescribed-time hypothesis.
 
@@ -117,9 +128,9 @@ For large $j$ the bound precludes exit on $[0,S]$. Hence the
 approximating trajectories exist throughout and their endpoints
 converge.
 
-From the given initial state, take a measurable trajectory to a point
-of the open set in Step~2, using the indicated time coordinate in
-the clock case. A sufficiently close approximation enters that
+From the given initial state, use an essentially bounded measurable
+control to reach a point of the open set in Step~2, at the indicated
+time in the clock case. A sufficiently close approximation enters that
 same open set. Concatenation gives the required exact transfer.
 \end{proof}
 

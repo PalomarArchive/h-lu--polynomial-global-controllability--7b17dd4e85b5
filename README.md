@@ -2,7 +2,7 @@
 
 Haibo Lu · Shanghai Institute of Technology · December 20, 2026
 
-[23-page preprint](output/pdf/global-controllability.pdf) · [LaTeX source](source/global-controllability.tex) · [Reproduction guide](reproduce/README.md)
+[26-page preprint](output/pdf/global-controllability.pdf) · [LaTeX source](source/global-controllability.tex) · [Reproduction guide](reproduce/README.md)
 
 ## What is being decided?
 
@@ -19,11 +19,11 @@ The result already holds in a fixed dimension for integer polynomial drift of de
 ## Proof idea
 
 - **Upper bound:** For a compact box of pairs of states, a finite witness certifies that all pairs can be joined exactly. The certificates use endpoint-map rank, local neighborhoods, and explicit checks that trajectories exist throughout the proposed transfers. Global controllability is equivalent to having a verifiable certificate for every box in an exhaustion of the state space.
-- **Matching lower bound:** The construction translates unboundedness of one coordinate among integer solutions of a family of quadratic equations into controllability. A direct five-segment steering construction first gives the intuition. The paper then treats fixed dimension and degree and constructs the single-input system. The single-input proof separately explains how approximate tracking and local reachability yield exact endpoints.
+- **Matching lower bound:** The construction translates unboundedness of one coordinate among integer solutions of a family of quadratic equations into controllability. A direct five-segment steering construction first gives the intuition for the multi-input proof; the count is not asserted for the single-input system. The paper then treats fixed dimension and degree and constructs the single-input system. The single-input proof separately explains how approximate tracking and local reachability yield exact endpoints.
 
 ## Reproduction and verification
 
-The PDF is the frozen 23-page manuscript. An independent correctness review checked the general theorem and the fixed-dimensional quadratic single-input result, including prescribed-time steering. The supplementary Lean files check selected algebraic facts; they are **not** a formalization of the main theorem.
+The current 26-page preprint clarifies the two endpoint-map rank conditions, defines the relative tracking error, and specifies where the five-segment bound applies. The main theorem is unchanged. The [23-page preprint](https://doi.org/10.5281/zenodo.25447879) remains available. See the [version and reproduction notes](RELEASE-NOTES.md). The supplementary Lean files check selected algebraic facts; they are **not** a formalization of the main theorem.
 
 With Python 3.10+ and [the listed TeX dependencies](source/README.md):
 
