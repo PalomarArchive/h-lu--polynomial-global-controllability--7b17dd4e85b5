@@ -4,6 +4,8 @@ Haibo Lu · Shanghai Institute of Technology · December 20, 2026
 
 [26-page preprint](output/pdf/global-controllability.pdf) · [LaTeX source](source/global-controllability.tex) · [Reproduction guide](reproduce/README.md)
 
+[Zenodo v1.1.0 (DOI)](https://doi.org/10.5281/zenodo.25454345) · [GitHub release and downloads](https://github.com/h-lu/polynomial-global-controllability/releases/tag/v1.1.0)
+
 ## What is being decided?
 
 Given a finite description of a rational-coefficient polynomial control system on Euclidean space, can a finite piecewise-constant control take **every initial state exactly to every target state**? A control can have arbitrary amplitude, and its pieces may have arbitrary positive real durations. The ordinary question leaves the arrival time free; the paper also asks about exact arrival at every prescribed positive time.
