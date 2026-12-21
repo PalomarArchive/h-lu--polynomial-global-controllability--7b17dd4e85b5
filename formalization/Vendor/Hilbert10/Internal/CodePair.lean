@@ -3,9 +3,15 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.Internal.RegisterMachinePair
-import Hilbert10.Internal.CleanScratch
-import Mathlib.Computability.PartrecCode
+module
+
+import Mathlib
+
+public import Hilbert10.Internal.RegisterMachinePair
+public import Hilbert10.Internal.CleanScratch
+public import Mathlib.Computability.PartrecCode
+
+@[expose] public section
 
 /-!
 # Compiling `Nat.Partrec.Code.pair`

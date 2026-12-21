@@ -3,8 +3,14 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.PolynomialCodeDenote
-import Mathlib.Logic.Equiv.Fin.Basic
+module
+
+import Mathlib
+
+public import Hilbert10.PolynomialCodeDenote
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 
 /-!
 # Every finite-arity polynomial has a code
@@ -69,7 +75,7 @@ theorem varIndex_injective : Function.Injective (varIndex n m) := by
 /-- Multiply a code by the variable `k`, by incrementing the exponent at index `k` in every
 term. Sound only when every exponent vector is long enough to reach `k`; see
 `denote_mulX`. -/
-private def mulX (k : ℕ) (q : PolynomialCode) : PolynomialCode :=
+def mulX (k : ℕ) (q : PolynomialCode) : PolynomialCode :=
   ⟨q.terms.map fun t => (t.1, t.2.set k (t.2.getD k 0 + 1))⟩
 
 private theorem denote_mulX_aux (k : ℕ) :

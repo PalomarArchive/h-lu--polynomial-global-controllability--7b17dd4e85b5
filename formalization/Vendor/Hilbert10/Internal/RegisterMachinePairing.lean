@@ -3,10 +3,16 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.Internal.RegisterMachineMacros
-import Hilbert10.Internal.ForMathlib.PairingEnumeration
-import Mathlib.Data.Fintype.Fin
-import Mathlib.Tactic.FinCases
+module
+
+import Mathlib
+
+public import Hilbert10.Internal.RegisterMachineMacros
+public import Hilbert10.Internal.ForMathlib.PairingEnumeration
+public import Mathlib.Data.Fintype.Fin
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 
 /-!
 # The pairing enumeration as a register machine

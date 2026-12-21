@@ -3,10 +3,16 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.ExistsCodeRepresents
-import Hilbert10.Instantiate
-import Hilbert10.NatSolvable
-import Mathlib.Computability.Reduce
+module
+
+import Mathlib
+
+public import Hilbert10.ExistsCodeRepresents
+public import Hilbert10.Instantiate
+public import Hilbert10.NatSolvable
+public import Mathlib.Computability.Reduce
+
+@[expose] public section
 
 /-!
 # From a representation to a reduction

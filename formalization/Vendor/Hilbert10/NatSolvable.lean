@@ -3,8 +3,12 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.PolynomialCodePrimcodable
-import Hilbert10.PolynomialCodeDenote
+module
+
+public import Hilbert10.PolynomialCodePrimcodable
+public import Hilbert10.PolynomialCodeDenote
+
+@[expose] public section
 
 /-!
 # Hilbert's tenth problem as a decision problem

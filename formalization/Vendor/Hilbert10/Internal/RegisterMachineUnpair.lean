@@ -3,8 +3,14 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.Internal.RegisterMachinePairing
-import Hilbert10.Internal.CleanScratch
+module
+
+import Mathlib
+
+public import Hilbert10.Internal.RegisterMachinePairing
+public import Hilbert10.Internal.CleanScratch
+
+@[expose] public section
 
 /-!
 # `Nat.unpair` as a counted loop
@@ -123,7 +129,7 @@ private theorem run_turn (R : Fin 6 → ℕ) (hR : R 0 ≠ 0) :
 
 /-- The register file after `q` turns, from the clean input configuration. `Nat.pairNext^[q]`
 stays opaque here on purpose. -/
-private def loopState (n q : ℕ) : Fin 6 → ℕ :=
+def loopState (n q : ℕ) : Fin 6 → ℕ :=
   fun i => if i = 0 then n - q
     else if i = 1 then (Nat.pairNext^[q] (0, 0)).1
     else if i = 2 then (Nat.pairNext^[q] (0, 0)).2 else 0

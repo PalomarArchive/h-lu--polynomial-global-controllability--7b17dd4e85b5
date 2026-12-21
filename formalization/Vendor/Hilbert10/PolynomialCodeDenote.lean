@@ -3,10 +3,16 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.PolynomialCode
-import Hilbert10.PolynomialCodeInt
-import Mathlib.Algebra.MvPolynomial.Variables
-import Mathlib.Data.List.GetD
+module
+
+import Mathlib
+
+public import Hilbert10.PolynomialCode
+public import Hilbert10.PolynomialCodeInt
+public import Mathlib.Algebra.MvPolynomial.Variables
+public import Mathlib.Data.List.GetD
+
+@[expose] public section
 
 /-!
 # The wire format denotes a multivariate polynomial
@@ -56,7 +62,7 @@ open MvPolynomial
 noncomputable section
 
 /-- Denotation of an exponent vector whose first entry refers to variable `i`. -/
-private def denoteMonomialFrom : ℕ → MonomialCode → MvPolynomial ℕ ℤ
+def denoteMonomialFrom : ℕ → MonomialCode → MvPolynomial ℕ ℤ
   | _, [] => 1
   | i, e :: es => X i ^ e * denoteMonomialFrom (i + 1) es
 

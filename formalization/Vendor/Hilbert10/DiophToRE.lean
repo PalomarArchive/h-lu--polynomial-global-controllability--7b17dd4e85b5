@@ -3,10 +3,14 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.Computability
-import Hilbert10.NormalForm
-import Hilbert10.Specialization
-import Mathlib.Computability.RE
+module
+
+public import Hilbert10.Computability
+public import Hilbert10.NormalForm
+public import Hilbert10.Specialization
+public import Mathlib.Computability.RE
+
+@[expose] public section
 
 /-!
 # Diophantine implies recursively enumerable

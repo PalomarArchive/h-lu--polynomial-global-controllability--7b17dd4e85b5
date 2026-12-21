@@ -3,10 +3,16 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.Internal.BlockPacking
-import Hilbert10.Internal.ConfigCoding
-import Hilbert10.Internal.ForMathlib.BinarySubmask
-import Mathlib.Algebra.BigOperators.Fin
+module
+
+import Mathlib
+
+public import Hilbert10.Internal.BlockPacking
+public import Hilbert10.Internal.ConfigCoding
+public import Hilbert10.Internal.ForMathlib.BinarySubmask
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 
 /-!
 # Selector packing: global identities read blockwise

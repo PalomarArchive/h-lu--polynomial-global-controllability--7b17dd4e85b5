@@ -3,9 +3,13 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.Internal.ConfigCodingDioph
-import Hilbert10.Internal.ExpDiophChoose
-import Hilbert10.Internal.PackedRun
+module
+
+public import Hilbert10.Internal.ConfigCodingDioph
+public import Hilbert10.Internal.ExpDiophChoose
+public import Hilbert10.Internal.PackedRun
+
+@[expose] public section
 
 /-!
 # The machine route, reduced to one obligation

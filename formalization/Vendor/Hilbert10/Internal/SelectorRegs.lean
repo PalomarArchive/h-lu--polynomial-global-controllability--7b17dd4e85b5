@@ -3,7 +3,13 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.Internal.SelectorMask
+module
+
+import Mathlib
+
+public import Hilbert10.Internal.SelectorMask
+
+@[expose] public section
 
 /-!
 # The selector encoding for many registers: the blockwise layer
@@ -140,7 +146,7 @@ def BlockStepK (P : Program (k + 1)) (w pcHere pcNext : ℕ)
 
 /-- The ordinary selector of a configuration: the instruction at the program counter is selected
 unless it is a decrement whose tested register has run out. -/
-private def ordFlagK (P : Program (k + 1)) (c : Config (k + 1)) (p : Fin P.length) : ℕ :=
+def ordFlagK (P : Program (k + 1)) (c : Config (k + 1)) (p : Fin P.length) : ℕ :=
   if (P.get p).branches = 1 ∧ c.regs ((P.get p).testReg) = 0 then 0 else 1
 
 theorem ordFlagK_le_one (P : Program (k + 1)) (c : Config (k + 1)) (p : Fin P.length) :

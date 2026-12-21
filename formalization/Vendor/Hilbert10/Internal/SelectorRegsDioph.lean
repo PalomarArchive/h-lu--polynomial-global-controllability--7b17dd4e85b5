@@ -3,8 +3,14 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.Internal.AcceptsDioph
-import Hilbert10.Internal.SelectorRegsGlobal
+module
+
+import Mathlib
+
+public import Hilbert10.Internal.AcceptsDioph
+public import Hilbert10.Internal.SelectorRegsGlobal
+
+@[expose] public section
 
 /-!
 # `Aggregation (k + 1)`

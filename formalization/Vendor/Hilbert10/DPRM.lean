@@ -3,11 +3,15 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.Internal.CodeMachine
-import Hilbert10.DiophToRE
-import Hilbert10.Internal.TupleCoding
-import Hilbert10.Internal.SelectorRegsDioph
-import Mathlib.Computability.RE
+module
+
+public import Hilbert10.Internal.CodeMachine
+public import Hilbert10.DiophToRE
+public import Hilbert10.Internal.TupleCoding
+public import Hilbert10.Internal.SelectorRegsDioph
+public import Mathlib.Computability.RE
+
+@[expose] public section
 
 /-!
 # DPRM on `ℕ`: the machine route's endpoint

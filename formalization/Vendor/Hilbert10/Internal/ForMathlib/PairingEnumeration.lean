@@ -3,9 +3,15 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Mathlib.Data.Nat.Pairing
-import Mathlib.Logic.Function.Iterate
-import Mathlib.Tactic.Ring
+module
+
+import Mathlib
+
+public import Mathlib.Data.Nat.Pairing
+public import Mathlib.Logic.Function.Iterate
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # The pairing enumeration has a successor function

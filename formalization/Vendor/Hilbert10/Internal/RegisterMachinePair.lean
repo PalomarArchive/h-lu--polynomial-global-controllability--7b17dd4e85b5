@@ -3,7 +3,13 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.Internal.RegisterMachineUnpair
+module
+
+import Mathlib
+
+public import Hilbert10.Internal.RegisterMachineUnpair
+
+@[expose] public section
 
 /-!
 # `Nat.pair` by walking the enumeration
@@ -119,7 +125,7 @@ def pairState (a b q : ℕ) : Fin 9 → ℕ :=
     else if i = 4 then (Nat.pairNext^[q] (0, 0)).2 else 0
 
 /-- The measurement, then the branch on its result. -/
-private def pairPre : Program 9 :=
+def pairPre : Program 9 :=
   measure ++ [Instr.dec 5 (measure.length + 1) (measure.length + pairAdvance.length + 3),
               Instr.dec 5 (measure.length + 1) (measure.length + 2)]
 

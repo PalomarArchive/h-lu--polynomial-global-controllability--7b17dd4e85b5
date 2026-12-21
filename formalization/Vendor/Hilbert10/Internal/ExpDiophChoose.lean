@@ -3,9 +3,13 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.Internal.ExpDioph
-import Hilbert10.Internal.ForMathlib.ChooseDigit
-import Hilbert10.Internal.ForMathlib.SubmaskChoose
+module
+
+public import Hilbert10.Internal.ExpDioph
+public import Hilbert10.Internal.ForMathlib.ChooseDigit
+public import Hilbert10.Internal.ForMathlib.SubmaskChoose
+
+@[expose] public section
 
 /-!
 # Binomial coefficients and binary submasks are exponential Diophantine
@@ -29,7 +33,7 @@ variable {α : Type}
 namespace ExpTerm
 
 /-- The base used to read binomial coefficients off as digits: `2 ^ (n + 1)`. -/
-private def chooseBase (n : ExpTerm α) : ExpTerm α := .pow (.const 2) (.add n (.const 1))
+def chooseBase (n : ExpTerm α) : ExpTerm α := .pow (.const 2) (.add n (.const 1))
 
 /-- `n.choose k`, as an exponential term in `n` and `k`. -/
 def chooseTerm (n k : ExpTerm α) : ExpTerm α :=

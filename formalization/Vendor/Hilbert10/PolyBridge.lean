@@ -3,8 +3,14 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.NumberTheory.Dioph
+module
+
+import Mathlib
+
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.NumberTheory.Dioph
+
+@[expose] public section
 
 /-!
 # The `Poly` / `MvPolynomial` bridge

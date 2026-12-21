@@ -3,13 +3,19 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.PolynomialCodePrimcodable
-import Hilbert10.Internal.ForMathlib.PrimrecInt
-import Hilbert10.Internal.ForMathlib.PrimrecNat
-import Mathlib.Computability.Partrec
-import Mathlib.Computability.Primrec.List
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring
+module
+
+import Mathlib
+
+public import Hilbert10.PolynomialCodePrimcodable
+public import Hilbert10.Internal.ForMathlib.PrimrecInt
+public import Hilbert10.Internal.ForMathlib.PrimrecNat
+public import Mathlib.Computability.Partrec
+public import Mathlib.Computability.Primrec.List
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Computability of evaluation
@@ -44,7 +50,7 @@ scaffolding for `primrec₂_eval`, not API.
 
 /-- `evalMonomial`, valued in `ℕ`. Every monomial value is a product of natural powers, so
 nothing is lost. -/
-private def natEvalMonomial : MonomialCode → List ℕ → ℕ
+def natEvalMonomial : MonomialCode → List ℕ → ℕ
   | [], _ => 1
   | e :: es, [] => 0 ^ e * natEvalMonomial es []
   | e :: es, v :: vs => v ^ e * natEvalMonomial es vs
@@ -61,16 +67,16 @@ private theorem evalMonomial_eq_cast (e : MonomialCode) (x : List ℕ) :
 /-- The negative part of a coefficient, as a natural number. Written with `natAbs` and
 `toNat` rather than `(-c).toNat` so that only lemmas already in `Internal/ForMathlib/PrimrecInt`
 are needed. -/
-private def negPart (c : ℤ) : ℕ := c.natAbs - c.toNat
+def negPart (c : ℤ) : ℕ := c.natAbs - c.toNat
 
 private theorem int_eq_toNat_sub_negPart (c : ℤ) : c = (c.toNat : ℤ) - (negPart c : ℤ) := by
   unfold negPart
   omega
 
-private def evalPos (p : PolynomialCode) (x : List ℕ) : ℕ :=
+def evalPos (p : PolynomialCode) (x : List ℕ) : ℕ :=
   (p.terms.map fun t => t.1.toNat * natEvalMonomial t.2 x).sum
 
-private def evalNeg (p : PolynomialCode) (x : List ℕ) : ℕ :=
+def evalNeg (p : PolynomialCode) (x : List ℕ) : ℕ :=
   (p.terms.map fun t => negPart t.1 * natEvalMonomial t.2 x).sum
 
 private theorem term_eq (c : ℤ) (m : ℕ) :

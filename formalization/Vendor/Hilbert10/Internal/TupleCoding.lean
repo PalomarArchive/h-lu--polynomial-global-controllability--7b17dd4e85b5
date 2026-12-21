@@ -3,8 +3,14 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.Internal.ExpDioph
-import Mathlib.Computability.Partrec
+module
+
+import Mathlib
+
+public import Hilbert10.Internal.ExpDioph
+public import Mathlib.Computability.Partrec
+
+@[expose] public section
 
 /-!
 # Coding a finite tuple as one natural number

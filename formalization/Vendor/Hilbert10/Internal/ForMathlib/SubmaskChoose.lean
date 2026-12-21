@@ -3,8 +3,14 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.Internal.ForMathlib.BinarySubmask
-import Mathlib.Data.Nat.Choose.Lucas
+module
+
+import Mathlib
+
+public import Hilbert10.Internal.ForMathlib.BinarySubmask
+public import Mathlib.Data.Nat.Choose.Lucas
+
+@[expose] public section
 
 /-!
 # Binary submasks and binomial parity

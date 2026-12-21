@@ -6,6 +6,8 @@ Authors: Cameron Freer
 -- Local port. Export the integer operations to Lean 4.36 modules.
 module
 
+import Mathlib
+
 public import Mathlib.Computability.Primrec.List
 public import Mathlib.Tactic.Ring.Basic
 public import Mathlib.Tactic.Ring

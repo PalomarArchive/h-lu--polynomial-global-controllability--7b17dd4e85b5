@@ -3,8 +3,12 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Mathlib.Computability.Reduce
-import Mathlib.Computability.RE
+module
+
+public import Mathlib.Computability.Reduce
+public import Mathlib.Computability.RE
+
+@[expose] public section
 
 /-!
 # Computability closure used before DPRM

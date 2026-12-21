@@ -3,8 +3,12 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.PolynomialCode
-import Mathlib.Computability.Primrec.List
+module
+
+public import Hilbert10.PolynomialCode
+public import Mathlib.Computability.Primrec.List
+
+@[expose] public section
 
 /-!
 # The encoding contract of the wire format

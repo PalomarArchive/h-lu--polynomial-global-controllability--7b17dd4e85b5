@@ -3,7 +3,13 @@ Copyright (c) 2026 Cameron Freer. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cameron Freer
 -/
-import Hilbert10.Internal.RegisterMachineRealises
+module
+
+import Mathlib
+
+public import Hilbert10.Internal.RegisterMachineRealises
+
+@[expose] public section
 
 /-!
 # Register plumbing
@@ -79,7 +85,7 @@ makes a non-destructive copy possible. -/
 def move (r s : Fin k) : Program k := [.dec r 1 2, .inc s 0]
 
 /-- The register file after `j` turns of `move`'s loop. -/
-private def moveState (r s : Fin k) (regs : Fin k → ℕ) (j : ℕ) : Fin k → ℕ :=
+def moveState (r s : Fin k) (regs : Fin k → ℕ) (j : ℕ) : Fin k → ℕ :=
   fun i => if i = r then regs r - j else if i = s then regs s + j else regs i
 
 /-- One turn of `move`'s loop, for an arbitrary register file. -/
@@ -140,7 +146,7 @@ theorem realises_move {r s : Fin k} (hrs : r ≠ s) :
 def moveTwo (r s t : Fin k) : Program k := [.dec r 1 3, .inc s 2, .inc t 0]
 
 /-- The register file after `j` turns of `moveTwo`'s loop. -/
-private def moveTwoState (r s t : Fin k) (regs : Fin k → ℕ) (j : ℕ) : Fin k → ℕ :=
+def moveTwoState (r s t : Fin k) (regs : Fin k → ℕ) (j : ℕ) : Fin k → ℕ :=
   fun i => if i = r then regs r - j else if i = s then regs s + j
     else if i = t then regs t + j else regs i
 
@@ -257,7 +263,7 @@ can fail mid-turn has to be the one that is cheap to restore. -/
 def syncDec (hi lo : Fin k) : Program k := [.dec hi 1 3, .dec lo 0 2, .inc hi 3]
 
 /-- The register file after `j` synchronised decrements. -/
-private def syncDecState (hi lo : Fin k) (regs : Fin k → ℕ) (j : ℕ) : Fin k → ℕ :=
+def syncDecState (hi lo : Fin k) (regs : Fin k → ℕ) (j : ℕ) : Fin k → ℕ :=
   fun i => if i = hi then regs hi - j else if i = lo then regs lo - j else regs i
 
 private theorem run_syncDec_body {hi lo : Fin k} (hne : hi ≠ lo) (R : Fin k → ℕ)
