@@ -1,6 +1,6 @@
 # Building the article
 
-**Haibo Lu, Global controllability of polynomial systems in the arithmetical hierarchy**  
+**Haibo Lu, The Exact Complexity of Global Controllability for Polynomial Systems**\
 Shanghai Institute of Technology, 20 December 2026. Local final manuscript.
 
 The main file is [global-controllability.tex](global-controllability.tex). Six companion files supply Sections 2–5, Appendix A and the end matter, including the bibliography. Keep all seven files together. There are no external figures or BibTeX runs.
@@ -25,7 +25,7 @@ On Linux x86-64 with TeX Live 2025/Debian, pdfTeX 1.40.28, LaTeX2e 2025-11-01 an
 
 ```text
 Built build/global-controllability.pdf in 3 passes.
-SHA-256  44b09ef340b33e84a88ab2ca6d363f437a82aff52c5e905416982bd6d5186714
+SHA-256  d811e2f045fb4bdcf4e7e136e600ae1e7feb5916935ee75f54b3a86bd759f8b0
 ```
 
 Other TeX versions can change line breaks or the digest. A good compilation on a different installation does not guarantee byte identity. This page count is for `amsart`.

@@ -1,10 +1,10 @@
-# Global Controllability of Polynomial Systems in the Arithmetical Hierarchy
+# The Exact Complexity of Global Controllability for Polynomial Systems
 
 Haibo Lu · Shanghai Institute of Technology · December 20, 2026
 
 [![Lean](https://github.com/h-lu/polynomial-global-controllability/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/polynomial-global-controllability/actions/workflows/lean.yml)
 
-**Latest paper on GitHub** · [v1.1.1 (26 pages)](output/pdf/global-controllability.pdf) · [LaTeX source](source/global-controllability.tex) · [Reproduction guide](reproduce/README.md)
+**Paper** · [v1.1.2 (26 pages)](output/pdf/global-controllability.pdf) · [LaTeX source](source/global-controllability.tex) · [Reproduction guide](reproduce/README.md)
 
 **Frozen reference for the Lean audit** · [v1.1.0 on Zenodo (DOI 10.5281/zenodo.25454345)](https://doi.org/10.5281/zenodo.25454345) · [GitHub release and downloads](https://github.com/h-lu/polynomial-global-controllability/releases/tag/v1.1.0)
 
@@ -50,7 +50,9 @@ For a full local rerun of the [frozen audit](formalization/check.py), copy `form
 
 ## Reproducing the paper and the original supplement
 
-The only changes to the paper in v1.1.1 are the reproducibility statement and the disclosure on AI use on page 25. The mathematics and bibliography are unchanged. The [23-page preprint](https://doi.org/10.5281/zenodo.25447879) remains available. See the [version and reproduction notes](RELEASE-NOTES.md).
+Version 1.1.2 changes only the title, running head and PDF title metadata. The DOI for v1.1.2 is not yet known.
+
+The previous 26-page edition, *Global controllability of polynomial systems in the arithmetical hierarchy*, remains available as [v1.1.1 (DOI 10.5281/zenodo.25466082)](https://doi.org/10.5281/zenodo.25466082). All earlier versions and their DOIs remain valid, including the [23-page preprint](https://doi.org/10.5281/zenodo.25447879). See the [version and reproduction notes](RELEASE-NOTES.md).
 
 Run these commands from the **root of this checkout** with Python 3.10+ and [the listed TeX dependencies](source/README.md).
 

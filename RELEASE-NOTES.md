@@ -1,12 +1,20 @@
-# Global controllability of polynomial systems in the arithmetical hierarchy
+# The Exact Complexity of Global Controllability for Polynomial Systems
 
 Haibo Lu  
 Shanghai Institute of Technology  
 20 December 2026
 
+## v1.1.2
+
+The [26-page paper](output/pdf/global-controllability.pdf) has a new title, *The Exact Complexity of Global Controllability for Polynomial Systems*. Only the title, running head and PDF title metadata have changed. The abstract, main text, appendix, bibliography and pagination are unchanged, as are the computational supplement and Lean proofs.
+
+The DOI for v1.1.2 is not yet known. All previous versions, Git tags and DOIs remain valid.
+
 ## v1.1.1
 
-Only two statements on page 25 of the [paper](output/pdf/global-controllability.pdf) have changed. Reproducibility distinguishes the original algebraic checks from the separate Lean 4 proof of all eight claims of Theorem 1.3. The AI disclosure now includes Codex's role in that formalization.
+The [26-page v1.1.1 paper](https://github.com/h-lu/polynomial-global-controllability/blob/v1.1.1/output/pdf/global-controllability.pdf) retains the title *Global controllability of polynomial systems in the arithmetical hierarchy* and its [DOI 10.5281/zenodo.25466082](https://doi.org/10.5281/zenodo.25466082).
+
+Only two statements on page 25 changed from v1.1.0. Reproducibility distinguishes the original algebraic checks from the separate Lean 4 proof of all eight claims of Theorem 1.3. The AI disclosure now includes Codex's role in that formalization.
 
 ## v1.1.0
 
