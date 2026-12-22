@@ -30,13 +30,19 @@ abbrev Vec (n : ℕ) := Fin n → ℝ
 def lastSystem {k : ℕ} (g : Vec (k+1) → Vec (k+1)) (u : ℝ) (x : Vec (k+1)) :=
   g x + u • Pi.single (Fin.last k) (1:ℝ)
 
-abbrev Word (U : Type*) := List (U × ℝ)
+-- Use the public source's original universe parameter names, since Comparator
+-- compares exported constant metadata along with the expressions.
+section
+universe u_3 u_2
+abbrev Word (U : Type u_3) := List (U × ℝ)
 
-def duration : Word U → ℝ
+def duration {U : Type u_2} : Word U → ℝ
   | [] => 0
   | (_,d) :: w => d + duration w
+end
 
-variable {U E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+universe u_1 u_2
+variable {U : Type u_1} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 -- Compile this matcher separately from duration's identical pattern shape.
 -- The registered proof defines these in separate modules, so it uses distinct
