@@ -45,3 +45,7 @@ review:
   status: "agent-reviewed"
   reviewers: ["OpenAI Codex"]
   notes: "Separate compatibility review rebuilt the submitted Lean sources with read-only dependency files and checked the axioms of the main theorem. No human peer review or full human verification is asserted."
+related_formalizations:
+  - id: "https://github.com/h-lu/polynomial-global-controllability/tree/b11f5209a810b111258bb57a7ea1ac5a2f891b1e/formalization"
+    relationship: adapts
+    note: "This pinned development supplies the existing proof of Theorem 1.3 and its complete proof dependency closure. The registry package reuses the identical proof tuple; it ports the required Classification, Lower, and DPRM modules to Lean's module system and adds a standalone Challenge and Solution without changing the mathematics."
