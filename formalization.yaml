@@ -1,0 +1,43 @@
+version: "v0.4"
+project:
+  name: "The Exact Complexity of Global Controllability for Polynomial Systems"
+  description: >-
+    For valid rational polynomial control systems with finite piecewise-constant
+    controls and no common amplitude bound, exact global controllability is
+    Pi-0-2 complete and its failure is Sigma-0-2 complete. Both pairs of
+    classifications hold for free arrival time and for exact steering at every
+    prescribed positive time. The four statements also hold in one common
+    fixed state dimension for integer quadratic drift with one additive scalar
+    input in the final coordinate. Invalid system codes belong to neither class.
+  authors: ["Haibo Lu"]
+  responsible_maintainers: ["Haibo Lu"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.OC", "math.LO"]
+  msc2020: ["93B05", "93C10", "03D35"]
+sources:
+  - title: "The Exact Complexity of Global Controllability for Polynomial Systems"
+    type: paper
+    authors: ["Haibo Lu"]
+    id: "10.5281/zenodo.25468168"
+    location: "https://doi.org/10.5281/zenodo.25468168"
+    relationship: formalizes
+    note: "Theorem 1.3, all eight classifications and the single common fixed-dimension quantifier."
+status:
+  scope: "The complete Theorem 1.3; registry declaration GC.Palomar.theorem_1_3."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0 and pinned Mathlib."
+  notes: "Mainly AI-written; the human author has read and understood part of the work."
+alignment:
+  namespace: "GC.Palomar"
+  statements:
+    - source: "Theorem 1.3"
+      lean: "GC.Palomar.theorem_1_3"
+      module: "Solution"
+      status: "proved"
