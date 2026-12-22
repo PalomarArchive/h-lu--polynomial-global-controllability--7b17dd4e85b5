@@ -38,6 +38,10 @@ def duration : Word U → ℝ
 
 variable {U E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+-- Compile this matcher separately from duration's identical pattern shape.
+-- The registered proof defines these in separate modules, so it uses distinct
+-- matcher names. This option changes code generation, not the declaration.
+set_option bootstrap.genMatcherCode false in
 /-- Values at the finitely many switches do not affect the a.e. equation. -/
 def Plays (u : ℝ → U) (a : ℝ) : Word U → Prop
   | [] => True
