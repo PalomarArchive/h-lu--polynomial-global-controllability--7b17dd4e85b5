@@ -41,3 +41,7 @@ alignment:
       lean: "GC.Palomar.theorem_1_3"
       module: "Solution"
       status: "proved"
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex"]
+  notes: "Separate compatibility review rebuilt the submitted Lean sources with read-only dependency files and checked the axioms of the main theorem. No human peer review or full human verification is asserted."
